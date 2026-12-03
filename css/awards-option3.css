@@ -1,0 +1,493 @@
+/* ==========================================================
+   Awards & Recognition — OPTION 3 (expanding cards)
+   Background, orange light & liquid animation = option 1.
+   One card is open (text + shaped image); the others are narrow
+   with a title chip + "View award" button. Hover / click opens a card.
+   ========================================================== */
+:root {
+  --ink: #231f20;
+  --ink-80: rgba(35, 31, 32, 0.8);
+  --ink-58: rgba(35, 31, 32, 0.58);
+  --accent: #f58220;
+  --accent-dark: #da6f12;
+  --section-dark: #0a0809;
+  --white: #ffffff;
+  --cream: #f5f4f1;            /* open card (site: --paper-elev) */
+  --peach: #fbe3cc;            /* closed cards — soft brand-orange tint */
+  --peach-bubble: rgba(255, 255, 255, 0.42);
+  --media-bg: #1a1718;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --font-display: "Raleway", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--section-dark);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Section (same as option 1) ---------- */
+.awards3 {
+  position: relative;
+  padding: clamp(80px, 10vw, 140px) 0;
+  background: var(--section-dark);
+  color: var(--white);
+  font-family: var(--font-display);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.awards3__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.awards3__glow::before,
+.awards3__glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: awards3GlowPulse 6s ease-in-out infinite;
+}
+
+.awards3__glow::before {
+  left: 50%;
+  top: 52%;
+  width: min(1100px, 95vw);
+  height: 620px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center, rgba(245, 130, 32, 0.4) 0%, rgba(245, 130, 32, 0.14) 40%, rgba(245, 130, 32, 0) 70%);
+}
+
+.awards3__glow::after {
+  right: -140px;
+  top: -160px;
+  width: 560px;
+  height: 560px;
+  background: radial-gradient(circle, rgba(255, 194, 14, 0.14) 0%, rgba(245, 130, 32, 0) 65%);
+  animation-delay: -3s;
+}
+
+@keyframes awards3GlowPulse {
+  0%, 100% { opacity: 0.85; scale: 1; }
+  50%      { opacity: 1;    scale: 1.12; }
+}
+
+.awards3__liquid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.awards3__liquid canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: blur(5px);
+}
+
+.awards3::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(transparent 40%, rgba(10, 8, 9, 0.55) 100%),
+    linear-gradient(rgba(10, 8, 9, 0.55) 0%, transparent 12%, transparent 88%, rgba(10, 8, 9, 0.55) 100%);
+}
+
+.awards3__container {
+  position: relative;
+  z-index: 2;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Heading (same as option 1) ---------- */
+.awards3__header {
+  text-align: center;
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+
+.awards3__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.awards3__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* ---------- Expanding list ---------- */
+.awards3__list {
+  display: flex;
+  gap: 12px;
+  height: clamp(340px, 28vw, 380px);
+}
+
+.awards3__card {
+  --open-media: clamp(170px, 16vw, 220px);
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "body media"
+    "foot media";
+  column-gap: 0;
+  padding: clamp(22px, 2vw, 28px);
+  border-radius: 28px;
+  background: var(--peach);
+  color: var(--ink);
+  overflow: hidden;
+  cursor: pointer;
+  isolation: isolate;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+  transition:
+    flex-grow 650ms var(--ease-out),
+    background-color 450ms var(--ease-out),
+    column-gap 650ms var(--ease-out);
+  outline: none;
+}
+
+.awards3__card:not(.is-active):hover { background: #fde9d6; }
+
+.awards3__card:focus-visible { box-shadow: 0 0 0 3px var(--accent), 0 28px 60px rgba(0, 0, 0, 0.35); }
+
+.awards3__card.is-active {
+  flex-grow: 3.4;
+  background: var(--cream);
+  column-gap: clamp(20px, 2vw, 32px);
+  cursor: default;
+}
+
+/* decorative circles on closed cards (like the reference) */
+.awards3__bubble {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--peach-bubble);
+  pointer-events: none;
+  transition: opacity 450ms var(--ease-out), transform 650ms var(--ease-out);
+}
+
+.awards3__bubble--a { width: 230px; height: 230px; left: -70px;  bottom: -110px; }
+.awards3__bubble--b { width: 96px;  height: 96px;  left: 110px;  bottom: 100px; }
+
+.awards3__card.is-active .awards3__bubble { opacity: 0; transform: scale(0.6); }
+
+/* text block */
+.awards3__body {
+  grid-area: body;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.awards3__tag,
+.awards3__desc {
+  width: 100%;
+  min-width: 240px;                  /* fixed reading width → no reflow while the card animates */
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: opacity 300ms var(--ease-out), max-height 0s linear 300ms;
+}
+
+.awards3__card.is-active .awards3__tag,
+.awards3__card.is-active .awards3__desc {
+  max-height: 200px;
+  opacity: 1;
+  transition: opacity 450ms var(--ease-out) 300ms, max-height 0s;
+}
+
+.awards3__tag {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.98px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.awards3__card-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* closed card: plain title (no white chip behind the text) */
+.awards3__card-title span {
+  display: inline-block;
+  padding: 0;
+  background: transparent;
+  font-size: 20px;
+  transition: font-size 400ms var(--ease-out);
+}
+
+/* open card: plain big title */
+.awards3__card.is-active .awards3__card-title span {
+  padding: 0;
+  background: transparent;
+  font-size: clamp(24px, 2.2vw, 30px);
+}
+
+.awards3__desc {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-80);
+}
+
+.awards3__card--placeholder .awards3__desc { color: var(--ink-58); font-style: italic; }
+
+/* image (open card only) — plain rounded rectangle */
+.awards3__media {
+  grid-area: media;
+  position: relative;
+  margin: 0;
+  width: 0;
+  height: 100%;
+  opacity: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  clip-path: inset(0 round 28px);
+  background: var(--media-bg);
+  cursor: zoom-in;
+  transition: width 650ms var(--ease-out), opacity 400ms var(--ease-out);
+}
+
+.awards3__card.is-active .awards3__media {
+  width: var(--open-media);
+  opacity: 1;
+  transition: width 650ms var(--ease-out), opacity 500ms var(--ease-out) 200ms;
+}
+
+.awards3__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms var(--ease-out);
+}
+
+.awards3__card.is-active .awards3__media:hover img { transform: scale(1.06); }
+
+/* footer: "View award" + round arrow button */
+.awards3__foot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 16px;
+  white-space: nowrap;
+}
+
+.awards3__more {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.awards3__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(35, 31, 32, 0.08);
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.awards3__card.is-active .awards3__cta { margin-left: 0; }
+
+.awards3__cta:hover,
+.awards3__card.is-active .awards3__cta:hover {
+  background: linear-gradient(180deg, #f89a45 0%, var(--accent) 55%, var(--accent-dark) 100%);
+  color: var(--white);
+  transform: rotate(45deg);
+}
+
+.awards3__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Lightbox (same as option 1 & 2: fixed 3:2 frame) ----------
+   Popup size = width min(1100px, 92vw, 78vh × 1.5), height = width ÷ 1.5
+   → max 1100 × 733 px; on a 1813 × 858 screen it is 1004 × 669 px. */
+.awards-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(10, 8, 9, 0.9);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.awards-lightbox[hidden] { display: none; }
+.awards-lightbox.is-open { opacity: 1; }
+
+.awards-lightbox__figure {
+  margin: 0;
+  width: min(1100px, 92vw, calc(78vh * 1.5));
+  text-align: center;
+}
+
+.awards-lightbox__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--media-bg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.awards-lightbox__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.awards-lightbox__figure figcaption {
+  margin-top: 16px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.awards-lightbox__close {
+  position: absolute;
+  z-index: 2;
+  top: 18px;
+  right: 22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.awards-lightbox__close:hover { background: var(--accent); border-color: var(--accent); }
+
+/* ---------- Tablet: open card a bit narrower ---------- */
+@media (max-width: 1023px) {
+  .awards3__card.is-active { flex-grow: 2.2; }
+  .awards3__card { --open-media: 150px; }
+  .awards3__more { display: none; }              /* closed cards are narrow here */
+  .awards3__card.is-active .awards3__more { display: inline; }
+}
+
+/* ---------- Mobile: vertical accordion ---------- */
+@media (max-width: 767px) {
+  .awards3__container { padding: 0 20px; }
+  .awards3__header { margin-bottom: clamp(32px, 5vw, 56px); }
+
+  .awards3__list {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .awards3__card {
+    flex: none;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    grid-template-areas: "body foot";
+    align-items: center;
+    padding: 18px 18px 18px 22px;
+    border-radius: 22px;
+  }
+
+  .awards3__card.is-active {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "body"
+      "media"
+      "foot";
+    row-gap: 16px;
+    column-gap: 0;
+    padding: 22px;
+  }
+
+  .awards3__tag,
+  .awards3__desc { width: 100%; }
+
+  .awards3__media,
+  .awards3__card.is-active .awards3__media {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    clip-path: inset(0 round 22px);
+  }
+
+  .awards3__media { display: none; }
+  .awards3__card.is-active .awards3__media { display: block; }
+
+  .awards3__foot { padding-top: 0; }
+  .awards3__more { display: none; }
+  .awards3__card.is-active .awards3__more { display: inline; }
+  .awards3__cta { width: 46px; height: 46px; }
+
+  .awards3__bubble--a { width: 140px; height: 140px; left: auto; right: -40px; bottom: -70px; }
+  .awards3__bubble--b { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awards3__glow::before,
+  .awards3__glow::after { animation: none; }
+  .awards3__card,
+  .awards3__media,
+  .awards3__media img,
+  .awards3__bubble,
+  .awards3__card-title span { transition: none !important; }
+}

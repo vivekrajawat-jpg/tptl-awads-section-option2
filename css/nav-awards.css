@@ -1,0 +1,73 @@
+/* =========================================================
+   HEADER — "Awards & Recognition" nav link (hero-header-option-2.html)
+   Sits right of "Investors" in the main nav. Click → dark veil
+   spreads out from the link, the title flies to the top and the
+   4-card awards page (awards-header-option-2.html) opens; its Close
+   comes back here.
+   ========================================================= */
+
+.nav__link--awards { white-space: nowrap; }
+
+/* ---------- fit 8 links next to the logo + right controls ---------- */
+/* large screens: a little wider bar, tighter link padding */
+@media (min-width: 1600px) {
+  .nav__main { max-width: 1520px; gap: 24px; }
+  .nav__link { padding-left: 12px; padding-right: 12px; }
+}
+/* laptops */
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .nav__main { gap: 10px; }
+  .nav__links { margin-left: 10px; }
+  .nav__link { padding-left: 6px; padding-right: 6px; }
+  .nav__right { gap: 10px; }
+  .nav__menu-btn-label { display: none; }          /* "Menu" → icon only */
+  .nav__menu-btn { padding: 0 8px; }
+}
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .nav__links .nav__link { font-size: 13px; }
+  .shimmer-cta .shimmer-cta__label { display: none; } /* "Brochures" → icon only */
+  .shimmer-cta { padding: 0 10px; gap: 0; }
+}
+/* small desktops (Brochures already hidden by nav.min.css here) */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav__links { margin-left: 8px; }
+  .nav__links .nav__link { font-size: 12px; }
+}
+
+/* ---------- page transition to the awards page ---------- */
+.nav-awards-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0A0809;          /* same as the awards section */
+  clip-path: circle(0px at var(--ox, 50%) var(--oy, 0px));
+  transition: clip-path 900ms cubic-bezier(.65, 0, .35, 1);
+  pointer-events: all;
+}
+.nav-awards-veil.is-up {
+  clip-path: circle(var(--r, 150vmax) at var(--ox, 50%) var(--oy, 0px));
+}
+
+.nav-awards-fly {
+  position: fixed;
+  z-index: 10000;
+  left: 0;
+  top: 0;
+  margin: 0;
+  font-family: "Raleway", var(--font-display);
+  font-weight: 700;
+  font-size: 24px;              /* = .awards3__title */
+  line-height: 1.15;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #FFFFFF;
+  transform-origin: 0 0;
+  pointer-events: none;
+  transition: transform 1000ms cubic-bezier(.76, 0, .24, 1);
+}
+.nav-awards-fly em { font-style: normal; color: #F58220; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-awards-veil, .nav-awards-fly { transition-duration: .01ms !important; }
+}

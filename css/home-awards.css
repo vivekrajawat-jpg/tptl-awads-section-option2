@@ -1,10 +1,21 @@
+/* =========================================================
+   HOME PAGE — "Awards & Recognition" section (4 cards)
+   Built from css/awards-option3.css + css/awards-option7.css
+   (same look as index-option-7.html), scoped for the home page:
+   - variables live on .awards3 / .awards-lightbox (not :root)
+   - no global *, body rules (the site's own CSS handles those)
+   - cards play their entry animation when the section scrolls into view
+   ========================================================= */
+
+/* ---------- from awards-option3.css ---------- */
 /* ==========================================================
    Awards & Recognition — OPTION 3 (expanding cards)
    Background, orange light & liquid animation = option 1.
    One card is open (text + shaped image); the others are narrow
    with a title chip + "View award" button. Hover / click opens a card.
    ========================================================== */
-:root {
+.awards3,
+.awards-lightbox {
   --ink: #231f20;
   --ink-80: rgba(35, 31, 32, 0.8);
   --ink-58: rgba(35, 31, 32, 0.58);
@@ -21,19 +32,6 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--ink);
-  background: var(--section-dark);
-  -webkit-font-smoothing: antialiased;
-}
 
 /* ---------- Section (same as option 1) ---------- */
 .awards3 {
@@ -490,4 +488,297 @@ body {
   .awards3__media img,
   .awards3__bubble,
   .awards3__card-title span { transition: none !important; }
+}
+
+
+/* ---------- from awards-option7.css ---------- */
+/* ==========================================================
+   Awards & Recognition — OPTION 7 (4 cards in a row)
+   Card look = the TPTL site's investor cards (.ab-capability__link on
+   investors-overview.html, dark theme): full-bleed 4:3 image, dark glass
+   card, white title, soft text, orange "→" link; hover = orange border,
+   2px lift, image zoom, arrow nudges right.
+   Section, title, orange glow, liquid & lightbox come from
+   awards-option3.css (same as option 6), so the hero → awards page
+   transition lands on the same title position.
+   ========================================================== */
+
+.awards7__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 32px);   /* = site */
+  align-items: stretch;
+}
+
+/* ---------- close button (top right, outline) ---------- */
+.awards7__close {
+  position: fixed;
+  z-index: 50;
+  top: 24px;
+  right: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 6px 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0;
+  animation: awards7In 600ms var(--ease-out) 500ms forwards;
+  transition: border-color 250ms var(--ease-out), color 250ms var(--ease-out), background 250ms var(--ease-out);
+}
+.awards7__close-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform 350ms var(--ease-out);
+}
+.awards7__close:hover,
+.awards7__close:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(245, 130, 32, 0.08);
+  outline: none;
+}
+.awards7__close:hover .awards7__close-icon,
+.awards7__close:focus-visible .awards7__close-icon { transform: rotate(90deg); }
+
+/* leaving: page fades back down to the hero */
+body.is-closing .awards3 {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 380ms ease, transform 380ms var(--ease-out);
+}
+body.is-closing .awards7__close { opacity: 0; transition: opacity 200ms ease; }
+
+@media (max-width: 599px) {
+  .awards7__close { top: 14px; right: 14px; height: 38px; padding-left: 14px; font-size: 12px; }
+  .awards7__close-icon { width: 26px; height: 26px; }
+}
+
+/* ---------- card (site investor-card style) ---------- */
+.awards7__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 6px;
+  /* solid grey = what the site's rgba(255,255,255,.04) card looks like on its
+     #231F20 section (a see-through card here would show the orange glow) */
+  background: #2C2829;
+  border: 1px solid #393536;
+  color: #FFFFFF;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 240ms, transform 240ms, box-shadow 240ms, background 240ms;
+  /* entrance */
+  opacity: 0;
+  translate: 0 28px;
+  animation: awards7In 700ms var(--ease-out) forwards;
+  animation-delay: calc(250ms + var(--i, 0) * 110ms);
+}
+/* hover (and keyboard focus / tap) = site hover */
+.awards7__card.is-active,
+.awards7__card:hover,
+.awards7__card:focus-visible {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.1);
+  background: #302D2E;              /* site hover: rgba(255,255,255,.06) on #231F20 */
+}
+
+@keyframes awards7In {
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* image — full bleed, 4:3 like the site */
+.awards7__media {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.04);
+}
+.awards7__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.awards7__card.is-active .awards7__media img,
+.awards7__card:hover .awards7__media img { transform: scale(1.03); }
+
+/* text */
+.awards7__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 0%;
+  padding: clamp(24px, 2.5vw, 36px);
+}
+.awards7__tag {                     /* small award name above the title */
+  font-family: "Raleway", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.awards7__title {
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.2;
+  color: #FFFFFF;
+}
+.awards7__desc {
+  margin: 0;
+  flex: 1 1 0%;
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+}
+.awards7__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: "Raleway", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  cursor: pointer;
+  align-self: flex-start;
+}
+.awards7__cta svg { transition: transform 240ms; }
+.awards7__card.is-active .awards7__cta svg,
+.awards7__card:hover .awards7__cta svg { transform: translateX(4px); }
+.awards7__cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- desktop: whole section = 662px tall ----------
+   Heading + cards are centred vertically (js/hero-awards.js flies the hero
+   patch text to where the heading ends up). */
+@media (min-width: 1100px) {
+  .awards3 {
+    flex: 0 0 auto;
+    height: 662px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .awards3__container { width: 100%; }
+  .awards3__header { margin-bottom: 58px; }   /* more air between heading and cards */
+
+  /* 4 cards side by side are narrower than the site's 3 — keep them compact
+     so the section still fits 662px */
+  .awards7__body { padding: 22px 22px 24px; gap: 8px; }
+  .awards7__desc {
+    font-size: 15px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+}
+
+/* ---------- tablet: 2 × 2 ---------- */
+@media (max-width: 1099px) {
+  .awards7__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- mobile: swipe slider ----------
+   One card at a time (~84% wide so the next card peeks in), swipe left/right,
+   snaps to each card; dots below follow the swipe (js/awards-option7.js). */
+.awards7__dots { display: none; }
+
+@media (max-width: 767px) {
+  .awards7__grid {
+    display: flex;
+    gap: 16px;
+    margin: 0 -20px;                 /* bleed to the screen edges … */
+    padding: 4px 20px 10px;          /* … but keep the first card aligned */
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 20px;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .awards7__grid::-webkit-scrollbar { display: none; }
+  .awards7__card {
+    flex: 0 0 84%;
+    height: auto;
+    scroll-snap-align: start;
+  }
+
+  .awards7__dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .awards7__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: width 300ms var(--ease-out), background 300ms var(--ease-out);
+  }
+  .awards7__dot[aria-current="true"] {
+    width: 24px;
+    background: var(--accent);
+  }
+  .awards7__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awards7__card { animation: none; opacity: 1; translate: none; transition: none; }
+  .awards7__media img { transition: none; }
+}
+
+
+/* ---------- home page: play the card entry animation when the section is seen ---------- */
+.awards3 .awards7__card { animation-play-state: paused; }
+.awards3.is-inview .awards7__card { animation-play-state: running; }
+.awards3 { box-sizing: border-box; }
+.awards3 *, .awards3 *::before, .awards3 *::after,
+.awards-lightbox, .awards-lightbox * { box-sizing: border-box; }
+
+/* ---------- home page: 3 cards in a row (wider cards) ---------- */
+@media (min-width: 900px) {
+  #awards .awards7__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* the 3 wider cards are taller → let the section grow, same space above & below */
+@media (min-width: 1100px) {
+  #awards.awards3 {
+    height: auto;
+    padding: 72px 0 100px;   /* bottom a bit more so the gap under the cards matches the top */
+  }
 }

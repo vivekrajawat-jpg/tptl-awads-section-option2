@@ -1,96 +1,1990 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Awards &amp; Recognition | Triveni Power Transmission Limited</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triveni Power Transmission Limited</title>
   <link rel="icon" type="image/png" href="assests/fevicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- option3 = section, title, glow, liquid, lightbox · option7 = white cards -->
-  <link rel="stylesheet" href="css/awards-option3.css?v=9">
-  <link rel="stylesheet" href="css/awards-option7.css?v=9">
+  <link rel="preload" as="image" href="assests/banner01.webp" fetchpriority="high">
+
+  <!-- TPTL site styles (same order as trivenipowertransmission.com home) -->
+  <link rel="stylesheet" href="css/tptl/loader.min.css">
+  <link rel="stylesheet" href="css/tptl/main.min.css">
+  <link rel="stylesheet" href="css/tptl/nav.min.css">
+  <link rel="stylesheet" href="css/tptl/hero.min.css">
+  <link rel="stylesheet" href="css/tptl/stats.min.css">
+  <link rel="stylesheet" href="css/tptl/positioning.min.css">
+  <link rel="stylesheet" href="css/tptl/industries.min.css">
+  <link rel="stylesheet" href="css/tptl/edge.min.css">
+  <link rel="stylesheet" href="css/tptl/aftermarket.min.css">
+  <link rel="stylesheet" href="css/tptl/engineering.min.css">
+  <link rel="stylesheet" href="css/tptl/prediction.min.css">
+  <link rel="stylesheet" href="css/tptl/defence.min.css">
+  <link rel="stylesheet" href="css/tptl/global.min.css">
+  <link rel="stylesheet" href="css/tptl/proof.min.css">
+  <link rel="stylesheet" href="css/tptl/connect.min.css">
+  <link rel="stylesheet" href="css/tptl/footer.min.css">
+  <link rel="stylesheet" href="css/tptl/light-mode.min.css">
+  <link rel="stylesheet" href="css/tptl/mobile.min.css">
+  <link rel="stylesheet" href="css/tptl/buttons.min.css">
+  <link rel="stylesheet" href="css/home-awards.css?v=4">
+
+  <!-- Theme init runs before paint to prevent FOUC -->
+  <script src="js/tptl/theme.min.js"></script>
+  <script>
+    history.scrollRestoration = 'manual';
+    if (!location.hash) {
+      window.scrollTo(0, 0);
+      window.addEventListener("load", function () { window.scrollTo(0, 0); });
+    }
+  </script>
 </head>
-<body>
+<body class="is-home">
 
-  <!-- Option 7 — 4 white cards: image with badge, orange tag, title,
-       description, year + round arrow button. Hover lifts a card and
-       turns its button orange; click opens the award popup. -->
+  <!-- ===== PAGE LOADER (from site home) ===== -->
+  <div id="page-loader" aria-hidden="true" role="presentation">
 
-  <section class="awards3" id="awards" aria-labelledby="awards3-title">
-    <div class="awards3__glow" aria-hidden="true"></div>
-    <div class="awards3__liquid" aria-hidden="true"></div>
+    <!-- Rotating gear ring (decorative background) -->
+    <div class="ldr-gear" aria-hidden="true">
+      <svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+        <!--
+          Path 1: outer gear ring with teeth.
+          fill-rule="evenodd" makes the inner subpath (the circular
+          cutout at the end of the path data) transparent, revealing
+          the background so the arc + logo show through.
+        -->
+        <path fill-rule="evenodd" fill="rgba(245,130,32,0.10)"
+          d="M349.9,190.9l-11.17-3.02c-2.54-.69-3.87-2.9-3.87-5.5v-5.21c0-2.59,1.33-4.81,3.87-5.5l11.17-3.02c2.04-1.16,3.21-3.27,2.94-5.67l-.47-4.07c-.26-2.25-1.88-3.91-3.99-4.63l-11.08-.52c-2.78-.13-4.83-1.65-5.42-4.42l-1.27-5.93c-.51-2.41.77-4.57,2.86-5.66l10.04-5.21c3.38-3.14,1.7-6.39.27-10.26-.79-2.13-2.82-3.34-4.99-3.47l-11.22,1.9c-2.54.43-4.75-.9-5.78-3.17l-2.58-5.66c-.88-1.94-.3-4.41,1.33-5.77l8.83-7.42c1.48-1.84,1.73-4.36.46-6.42l-2.26-3.68c-1.21-1.97-3.54-2.74-5.76-2.34l-10.06,4.11c-2.41.98-4.92.61-6.57-1.54l-3.7-4.84c-1.65-2.16-1.38-4.68.21-6.73l6.67-8.59c.95-1.99.87-4.47-.72-6.14l-3.19-3.36c-1.57-1.65-3.97-1.9-6.03-1.12l-9.43,6.46c-1.93,1.32-4.45,1.24-6.25-.27l-4.68-3.94c-1.93-1.63-2.53-4.09-1.43-6.39l4.79-10.09c.55-2.22-.12-4.61-2.06-5.92l-3.7-2.51c-1.92-1.31-4.39-1.08-6.26.18l-7.55,8.06c-1.7,1.82-4.14,2.49-6.45,1.28l-5.18-2.71c-2.27-1.19-3.59-3.38-3-5.98l2.51-11c.04-2.13-1-4.24-3.02-5.15-3.72-1.68-7.27-3.59-10.47-.34l-5.69,9.59c-1.36,2.3-3.7,3.25-6.34,2.53l-5.45-1.5c-2.56-.71-4.1-2.71-4.08-5.39l.08-11.03c-.44-2.24-2.11-4.11-4.46-4.49l-4.47-.71c-2.28-.36-4.35.92-5.46,2.78l-3.53,10.73c-.8,2.44-2.96,3.78-5.5,3.64l-5.58-.29c-2.51-.13-4.65-1.57-5.19-4.09l-2.38-11.08c-.86-2.07-2.85-3.58-5.21-3.45l-4.54.24c-2.33.13-4.1,1.8-4.79,3.93l-1.13,11.01c-.28,2.72-2.09,4.51-4.77,4.94l-5.6.89c-2.47.39-4.74-.74-5.78-3.02l-4.68-10.28c-2.81-3.66-6.48-2.14-10.34-.92-2.19.69-3.58,2.71-3.71,4.94l1.28,10.82c.3,2.58-.9,4.81-3.34,5.78l-5.49,2.19c-2.39.95-4.82.31-6.36-1.74l-6.84-9.07c-1.69-1.34-4-1.87-5.99-.82l-4.11,2.16c-2.03,1.07-2.94,3.31-2.72,5.54l3.67,10.55c.85,2.44.09,4.84-2.06,6.3l-4.75,3.23c-2.1,1.43-4.65,1.48-6.63-.22l-8.56-7.34c-1.91-1.08-4.4-1.12-6.15.35l-3.58,3.01c-1.76,1.48-2.13,3.89-1.42,5.99l5.91,9.64c1.38,2.26.88,4.77-.9,6.65l-3.69,3.88c-1.87,1.96-4.37,2.51-6.78,1.21l-9.83-5.3c-2.11-.58-4.43-.08-5.87,1.69-2.57,3.15-5.3,5.88-2.95,9.87l7.94,8.27c1.73,1.81,1.79,4.34.54,6.41l-3.01,4.96c-1.3,2.14-3.63,3.15-6.09,2.45l-10.81-3.09c-2.22-.17-4.4.85-5.42,2.9-1.83,3.65-3.92,6.8-.79,10.26l9.33,6.22c2.01,1.34,3.02,3.65,2.21,6.04l-2.01,5.95c-.79,2.33-2.94,3.66-5.39,3.51l-11.41-.68c-2.19.47-4.03,1.97-4.5,4.21l-.96,4.52c-.46,2.18.74,4.2,2.41,5.42l10.54,4.08c2.38.92,3.75,3.05,3.47,5.64l-.64,5.91c-.28,2.58-2.08,4.33-4.58,4.72l-11.08,1.73c-2.22.88-3.68,2.87-3.66,5.33l.03,4.16c.02,2.34,1.57,4.16,3.62,4.99l11.09,1.74c2.5.39,4.3,2.14,4.58,4.72l.64,5.91c.28,2.59-1.09,4.71-3.47,5.64l-10.53,4.08c-1.67,1.22-2.88,3.24-2.41,5.42l.96,4.52c.48,2.25,2.31,3.74,4.5,4.21l11.4-.69c2.63-.16,4.68,1.33,5.51,3.77l1.83,5.43c.84,2.5.01,4.87-2.15,6.31l-9.33,6.21c-3.13,3.46-1.05,6.61.79,10.26,1.03,2.05,3.2,3.06,5.43,2.9l10.51-3.02c2.71-.78,5.08.18,6.54,2.6l2.86,4.74c1.24,2.07,1.18,4.61-.54,6.41l-7.94,8.28c-2.35,3.98.38,6.72,2.95,9.86,1.44,1.76,3.76,2.26,5.87,1.69l9.83-5.3c2.4-1.3,4.91-.75,6.77,1.21l3.69,3.89c1.79,1.88,2.29,4.39.9,6.65l-5.91,9.64c-.7,2.1-.33,4.51,1.42,5.99l3.58,3.01c1.75,1.47,4.24,1.44,6.15.35l8.56-7.33c1.98-1.69,4.53-1.64,6.63-.22l4.75,3.23c2.15,1.46,2.91,3.87,2.06,6.31l-3.67,10.55c-.21,2.23.7,4.47,2.72,5.54l4.11,2.16c1.99,1.05,4.3.52,5.99-.82l6.83-9.07c1.63-2.17,4.14-2.65,6.63-1.65l5.22,2.1c2.45.98,3.65,3.21,3.34,5.78l-1.28,10.82c.12,2.23,1.52,4.25,3.71,4.94,3.87,1.22,7.52,2.74,10.34-.92l4.68-10.29c.94-2.07,3.12-3.43,5.46-3.04l6.52,1.07c2.41.39,3.92,2.47,4.15,4.77l1.14,11.04c.69,2.13,2.48,3.81,4.82,3.93l4.51.24c2.36.13,4.35-1.39,5.21-3.45l2.38-11.08c.54-2.53,2.68-3.97,5.19-4.09l5.73-.28c2.78-.14,4.66,1.51,5.45,3.9l3.43,10.48c1.13,1.86,3.18,3.14,5.47,2.77l4.47-.71c2.34-.37,4.03-2.25,4.45-4.49l-.05-11.38c-.01-2.53,1.74-4.39,4.04-5.02l5.75-1.57c2.66-.73,4.87.54,6.2,2.79l5.56,9.39c3.16,3.23,6.76,1.35,10.47-.34,2.02-.92,3.06-3.02,3.02-5.16l-2.51-11c-.56-2.44.61-4.68,2.78-5.83l5.17-2.75c2.4-1.28,4.88-.75,6.69,1.18l7.54,8.05c1.77,1.19,4.18,1.54,6.04.3l3.91-2.62c1.95-1.31,2.62-3.7,2.06-5.93l-4.79-10.1c-1.03-2.16-.57-4.63,1.27-6.22l4.28-3.68c2-1.72,4.55-2.27,6.83-.71l9.42,6.45c2.29.91,4.73.36,6.4-1.43l2.83-3.04c1.57-1.68,1.67-4.15.72-6.13l-6.8-8.78c-1.63-2.1-1.57-4.63.05-6.74l3.56-4.64c1.65-2.15,4.16-2.53,6.57-1.55l10.05,4.1c2.34.44,4.66-.48,5.91-2.53l2.11-3.48c1.26-2.08,1.02-4.56-.45-6.43l-8.46-7.06c-1.93-1.61-2.69-4-1.6-6.37l2.48-5.39c1.05-2.27,3.22-3.61,5.78-3.17l11.22,1.9c2.29-.12,4.35-1.45,5.09-3.69l1.44-4.34c.7-2.12-.24-4.26-1.81-5.69l-10.03-5.2c-2.39-1.24-3.37-3.6-2.79-6.23l1.2-5.39c.56-2.51,2.43-4.22,5.05-4.36l11.1-.59c2.11-.11,3.99-2.28,4.24-4.26l.55-4.4c.3-2.4-.9-4.51-2.94-5.67ZM179.73,316.51c-75.4,0-136.74-61.34-136.74-136.74S104.34,43.04,179.73,43.04s136.74,61.34,136.74,136.74-61.34,136.74-136.74,136.74Z"/>
+        <!--
+          Inner disc - set to loader background colour so the centre
+          appears transparent even if fill-rule doesn't punch the hole.
+        -->
+        <path fill="#0A0809"
+          d="M179.73,48.27c-72.51,0-131.5,58.99-131.5,131.5s58.99,131.5,131.5,131.5,131.51-58.99,131.51-131.5S252.25,48.27,179.73,48.27Z"/>
+      </svg>
+    </div>
 
-    <div class="awards3__container">
+    <!-- Atmospheric glow pulse (sits behind arc but above gear) -->
+    <div class="ldr-glow" aria-hidden="true"></div>
 
-      <header class="awards3__header">
-        <h2 class="awards3__title" id="awards3-title">Awards &amp; <em>Recognition</em></h2>
-      </header>
+    <!-- Arc ring + logo, centred -->
+    <div class="ldr-stage">
 
-      <div class="awards7__grid" role="list">
+      <!-- Progress arc SVG (rotated -90° so arc starts at 12 o'clock) -->
+      <svg class="ldr-ring" viewBox="0 0 360 360"
+           xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="ldrGrad" gradientUnits="userSpaceOnUse"
+                          x1="360" y1="0" x2="0" y2="360">
+            <stop offset="0%"   stop-color="#FFA64D"/>
+            <stop offset="100%" stop-color="#C56614"/>
+          </linearGradient>
+        </defs>
+        <!-- Faint track circle -->
+        <circle cx="180" cy="180" r="168" fill="none"
+                stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <!-- Animated progress arc -->
+        <circle id="ldrArc" cx="180" cy="180" r="168" fill="none"
+                stroke="url(#ldrGrad)" stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-dasharray="1055.75" stroke-dashoffset="1055.75"/>
+      </svg>
 
-        <!-- Card 1 -->
-        <article class="awards7__card" role="listitem" tabindex="0"
-                 data-full="assests/award-1-marcom-gold-mockup-v5-img.jpg" data-title="MarCom Awards 2026 – Gold Level Winner">
-          <figure class="awards7__media">
-            <img src="assests/award-1-marcom-gold-mockup-v5-img.jpg" alt="MarCom Awards 2026 Gold statuette" decoding="async">
-          </figure>
-          <div class="awards7__body">
-            <span class="awards7__tag">MarCom Awards · 2026</span>
-            <h3 class="awards7__title">Gold Level Winner</h3>
-            <p class="awards7__desc">50 Years of Engineering Excellence. A New Digital Identity. — Manufacturer category.</p>
-            <button type="button" class="awards7__cta">View award <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <!-- Logo + tagline in the centre -->
+      <div class="ldr-center">
+        <img class="ldr-logo" src="assests/tptl-logo-white.svg" alt="Triveni Power Transmission Limited" width="135" height="43">
+        <p class="ldr-tagline">50 Years of Engineering Excellence</p>
+      </div>
+
+    </div><!-- /.ldr-stage -->
+
+  </div><!-- /#page-loader -->
+
+  <!-- ===================== HEADER ===================== -->  <header class="nav" id="nav">
+    <!-- Main bar -->
+    <div class="nav__main">
+      <a href="#" class="nav__logo" aria-label="Triveni Power Transmission Limited">
+        <img class="logo-img logo-img--on-dark" src="assests/tptl-logo-white.svg" alt="Triveni Power Transmission Limited" width="135" height="43">
+        <img class="logo-img logo-img--on-light" src="assests/tptl-logo.svg" alt="Tptl Logo" aria-hidden="true" width="135" height="43">
+      </a>
+
+      <nav class="nav__links" id="primaryNav">
+        <!-- Sliding pill - JS moves this behind the hovered link -->
+        <span class="nav__pill" id="navPill" aria-hidden="true"></span>
+
+        <a href="#" class="nav__link" data-mega="about" aria-expanded="false">
+          Company
+          <svg class="caret" viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a href="https://www.trivenipowertransmission.com/products.html" class="nav__link" data-mega="products" aria-expanded="false">
+          Products
+          <svg class="caret" viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a href="#" class="nav__link" data-mega="solutions" aria-expanded="false">
+          Industry &amp; Applications
+          <svg class="caret" viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+        <a href="https://www.trivenipowertransmission.com/defence/" class="nav__link">Defence</a>
+        <a href="https://www.trivenipowertransmission.com/aftermarket.html" class="nav__link">Aftermarket</a>
+        <a href="https://www.trivenipowertransmission.com/built-to-print.html" class="nav__link">Built-to-Print</a>
+        <a href="https://www.trivenipowertransmission.com/investors-overview.html" class="nav__link" data-mega="investors" aria-expanded="false">
+          Investors
+          <svg class="caret" viewBox="0 0 12 12" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </a>
+      </nav>
+
+      <div class="nav__spacer"></div>
+
+      <div class="nav__right">
+        <button class="icon-btn" id="searchToggle" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <!-- Dark / Light mode toggle - pill slider -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="t-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="5.5"/><line x1="12" y1="18.5" x2="12" y2="22"/>
+            <line x1="4.93" y1="4.93" x2="7.17" y2="7.17"/><line x1="16.83" y1="16.83" x2="19.07" y2="19.07"/>
+            <line x1="2" y1="12" x2="5.5" y2="12"/><line x1="18.5" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="19.07" x2="7.17" y2="16.83"/><line x1="16.83" y1="7.17" x2="19.07" y2="4.93"/>
+          </svg>
+          <svg class="t-moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M12 3a9 9 0 1 0 8.66 11.5A7 7 0 0 1 12 3z"/>
+            <path d="M18 4.5l.65 1.6 1.6.65-1.6.65-.65 1.6-.65-1.6-1.6-.65 1.6-.65z"/>
+            <path d="M20.5 9.5l.38.95.95.38-.95.38-.38.95-.38-.95-.95-.38.95-.38z"/>
+          </svg>
+          <span class="theme-toggle__thumb" aria-hidden="true"></span>
+        </button>
+        <button class="nav__menu-btn" id="navMenuBtn" aria-label="Open menu" aria-controls="sheet" aria-expanded="false">
+          <span class="nav__menu-btn-bars" aria-hidden="true"><i></i><i></i></span>
+          <span class="nav__menu-btn-label">Menu</span>
+        </button>
+        <a href="#" data-brochure class="cta shimmer-cta">
+          <span class="shimmer-cta__bg" aria-hidden="true"></span>
+          <span class="shimmer-cta__shine" aria-hidden="true"></span>
+          <span class="shimmer-cta__label">Brochures</span>
+          <svg class="dlicon" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 2V10M7 10L3.5 6.5M7 10L10.5 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12H12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Mega menu: Products (By Type + By Industry) -->
+      <div class="mega mega--products" data-mega-panel="products">
+        <div class="mega__inner">
+
+                    <a href="https://www.trivenipowertransmission.com/products.html" class="mega__feature">
+            <span class="tag">Featured</span>
+            <h5>Engineered for Critical Applications</h5>
+            <p>Backed by over 50 years of engineering excellence, we develop customised, application-specific solutions that deliver exceptional performance and proven reliability for mission critical industries.</p>
+            <span class="ft-link">
+              Explore all products
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <!-- Column 1: Category (3 sub-sections) -->
+          <div class="mega__section mega__section--type">
+            <h4>Category</h4>
+            <div class="mega__sub">
+              <h5 class="mega__sub-title">High-Speed</h5>
+              <ul>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=steam-turbine-generator">Steam Turbine Generator</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=gas-turbine-generator">Gas Turbine Generator</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=ig-compressor-gear-unit">Integrally Geared Compressor Gear Unit</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=compressor-gearbox">Compressor Gearbox</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=pump-gearbox">Pump Gearbox</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=blower">Blower Gearbox</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=id-fd-fan">ID/FD Fan Gearbox</a></li>
+              </ul>
+            </div>
+            <div class="mega__sub">
+              <h5 class="mega__sub-title">Niche Slow Speed</h5>
+              <ul>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=hydel-gearbox">Hydel Gearbox</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=reciprocating-compressor-pump">Reciprocating Compressor/Pump</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=extruder">Extruder</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=agitator">Agitator</a></li>
+              </ul>
+            </div>
+            <div class="mega__sub">
+              <h5 class="mega__sub-title">Special Gear System</h5>
+              <ul>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=marine">Marine</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=test-rig">Test Rig</a></li>
+                <li><a href="https://www.trivenipowertransmission.com/products.html?product=planetary-gearbox">Planetary Gearbox</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Column 2: Design Type -->
+          <div class="mega__section">
+            <h4>Design Type</h4>
+            <ul>
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-design-types">Double Helical Gearbox</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-design-types">Single Helical Gearbox</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-design-types">Co-Axial Gearbox</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-design-types">Epicyclic Gearbox</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-design-types">Spiral Bevel Gearbox</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-design-types">Combination Gearbox</a></li>
+            </ul>
+          </div>
+
+          <!-- Column 3: Featured card -->
+        </div>
+      </div>
+
+      <!-- Mega menu: Industry & Applications -->
+      <div class="mega" data-mega-panel="solutions">
+        <div class="mega__inner">
+                    <a href="https://www.trivenipowertransmission.com/#industries" class="mega__feature">
+            <span class="tag">Coverage</span>
+            <h5>Engineered for every application</h5>
+            <p>Gearboxes engineered for each application across 9 critical industries, backed by 50 years of vertical expertise.</p>
+            <span class="ft-link">
+              See all industries
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <div class="mega__col">
+            <h4>By Industry</h4>
+            <ul>
+              <li><a href="https://www.trivenipowertransmission.com/industries/oil-gas.html">Oil &amp; Gas</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/petrochemicals.html">Petrochemical &amp; Refinery</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/sugar-distillery.html">Sugar &amp; Distillery</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/defence/">Marine</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/steel.html">Steel</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/cement.html">Cement</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/fertilizer.html">Chemicals &amp; Fertilisers</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/paper.html">Paper</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/power-generation.html">Power Generation</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mega menu: About Us -->
+      <div class="mega" data-mega-panel="about">
+        <div class="mega__inner">
+                    <a href="https://www.trivenipowertransmission.com/about.html" class="mega__feature">
+            <span class="tag">About</span>
+            <h5>Nearly five decades of precision</h5>
+            <p>From a single Mysuru facility to a global gear manufacturer. Meet the people, principles, and milestones behind us.</p>
+            <span class="ft-link">
+              Read our story
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+
+          <div class="mega__col">
+            <h4>About</h4>
+            <ul>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#company-overview">Overview</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#mission-vision">Mission</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#purpose-priorities">Purpose</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#what-we-do">What we do</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#capabilities">Capabilities</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#leadership">Leadership</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/milestones.html">Milestones</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#awards-recognition">Awards</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#certifications">Certifications</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mega menu: Investors -->
+      <div class="mega" data-mega-panel="investors">
+        <div class="mega__inner">
+          <a href="https://www.trivenipowertransmission.com/investors-overview.html" class="mega__feature">
+            <span class="tag">Investors</span>
+            <h5>Inspired performance</h5>
+            <p>Results, governance and shareholder information for Triveni Power Transmission Limited, a pure-play power transmission company.</p>
+            <span class="ft-link">
+              View Investors
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </a>
+          <div class="mega__col">
+            <h4>Investor Information</h4>
+            <ul>
+              <li><a href="https://www.trivenipowertransmission.com/investors-overview.html#inv-overview">Overview</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/financials.html">Financials</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/financials.html?q=annual-subsidiaries">Annual Reports - Subsidiaries</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/corporate-governance.html">Corporate Governance</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/shareholders-information.html?q=shareHolding-pattern">Shareholding Pattern</a></li>
+            </ul>
+          </div>
+          <div class="mega__col">
+            <h4>Disclosures</h4>
+            <ul>
+              <li><a href="https://www.trivenipowertransmission.com/shareholders-information.html">Shareholders Information</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/shareholders-information.html?q=stock-exchange-filings">Stock Exchange Filings</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/shareholders-information.html?q=clause-46-of-lodr">Disclosures under Regulation 46 of the LODR</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/shareholders-information.html?q=agm-transcript">Annual General Meeting Transcript</a></li>
+            </ul>
+          </div>
+          <div class="mega__col">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="https://www.trivenipowertransmission.com/investors-overview.html#invContactTitle">Investor Contact</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/shareholders-information.html?q=shareholding-service">Shareholders Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search panel (desktop) -->
+      <div class="search" id="searchPanel" aria-hidden="true"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nav backdrop - dark overlay that appears when mega menu is open -->
+  <div id="navBackdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+  <!-- ===== MOBILE HEADER (.mnav) ===== -->
+  <header class="mnav" id="mnav">
+    <div class="mnav__main">
+      <a href="#" class="mnav__logo" aria-label="Triveni Power Transmission Limited">
+        <img class="logo-img logo-img--on-dark" src="assests/tptl-logo-white.svg" alt="Triveni Power Transmission Limited" width="135" height="43">
+        <img class="logo-img logo-img--on-light" src="assests/tptl-logo.svg" alt="Tptl Logo" aria-hidden="true" width="135" height="43">
+      </a>
+      <div class="mnav__actions">
+        <button class="mnav__icon" id="mSearchBtn" aria-label="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <span class="nav__sep" aria-hidden="true"></span>
+        <!-- Dark / Light mode toggle (mobile) -->
+        <button class="theme-toggle" id="mThemeBtn" aria-label="Toggle dark mode">
+          <svg class="t-sun" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="5.5"/><line x1="12" y1="18.5" x2="12" y2="22"/>
+            <line x1="4.93" y1="4.93" x2="7.17" y2="7.17"/><line x1="16.83" y1="16.83" x2="19.07" y2="19.07"/>
+            <line x1="2" y1="12" x2="5.5" y2="12"/><line x1="18.5" y1="12" x2="22" y2="12"/>
+            <line x1="4.93" y1="19.07" x2="7.17" y2="16.83"/><line x1="16.83" y1="7.17" x2="19.07" y2="4.93"/>
+          </svg>
+          <svg class="t-moon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path d="M12 3a9 9 0 1 0 8.66 11.5A7 7 0 0 1 12 3z"/>
+            <path d="M18 4.5l.65 1.6 1.6.65-1.6.65-.65 1.6-.65-1.6-1.6-.65 1.6-.65z"/>
+            <path d="M20.5 9.5l.38.95.95.38-.95.38-.38.95-.38-.95-.95-.38.95-.38z"/>
+          </svg>
+          <span class="theme-toggle__thumb" aria-hidden="true"></span>
+        </button>
+        <button class="mnav__menu mnav__menu--icon" id="mMenuBtn" aria-label="Open menu">
+          <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+    <div class="msearch" id="mSearch">
+      <div class="msearch__inner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input type="text" placeholder="Search products, projects…" />
+        <button class="msearch__close" id="mSearchClose">Cancel</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Scrim + bottom sheet -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet__handle"><i></i></div>
+    <div class="sheet__head">
+      <button class="sheet__back" id="sheetBack" aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="sheet__title" id="sheetTitle">Menu</div>
+      <button class="sheet__close" id="sheetClose" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="sheet__stage">
+      <div class="sheet__panels" id="sheetPanels">
+        <!-- ROOT -->
+        <div class="sheet__panel" id="rootPanel">
+          <div class="sheet__section">
+            <ul class="sheet__list">
+              <li><button class="sheet__item" data-go="about">
+                <span class="row-text">Company<small>Overview · Mission · Leadership</small></span>
+                <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button></li>
+              <li><button class="sheet__item" data-go="products">
+                <span class="row-text">Products<small>By Type · By Industry</small></span>
+                <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button></li>
+              <li><button class="sheet__item" data-go="solutions">
+                <span class="row-text">Industry &amp; Applications<small>9 industries we serve</small></span>
+                <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button></li>
+              <li><a href="https://www.trivenipowertransmission.com/defence/" class="sheet__item sheet__item--leaf">
+                <span class="row-text">Defence<small>Naval propulsion · Engineered for the forces</small></span>
+                <svg class="chev arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a></li>
+              <li><a href="https://www.trivenipowertransmission.com/aftermarket.html" class="sheet__item sheet__item--leaf">
+                <span class="row-text">Aftermarket<small>Spares · Service · Lifecycle</small></span>
+                <svg class="chev arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a></li>
+              <li><a href="https://www.trivenipowertransmission.com/built-to-print.html" class="sheet__item sheet__item--leaf">
+                <span class="row-text">Built-to-Print<small>Manufacturing to your drawings</small></span>
+                <svg class="chev arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a></li>
+            </ul>
+          </div>
+
+          <div class="sheet__section">
+            <div class="sheet__section-label">Insights</div>
+            <ul class="sheet__list sheet__list--compact">
+              <li><a href="https://www.trivenipowertransmission.com/digital-ecosystem.html" class="sheet__item sheet__item--sm"><span>Digital Ecosystem</span>
+                <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li><a href="https://www.trivenipowertransmission.com/manufacturing-excellence.html" class="sheet__item sheet__item--sm"><span>Manufacturing Excellence</span>
+                <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li><a href="https://www.trivenipowertransmission.com/careers.html" class="sheet__item sheet__item--sm"><span>Careers</span>
+                <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+          </div>
+
+          <div class="sheet__section">
+            <div class="sheet__section-label">Connect</div>
+            <ul class="sheet__list sheet__list--compact">
+              <li class="sheet__li--investors"><button class="sheet__item sheet__item--sm" data-go="investors"><span>Investors</span>
+                <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></li>
+              <li><a href="https://www.trivenipowertransmission.com/knowledge-centre.html" class="sheet__item sheet__item--sm"><span>Knowledge Centre</span>
+                <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li><a href="https://www.trivenipowertransmission.com/media.html" class="sheet__item sheet__item--sm"><span>Media</span>
+                <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+              <li><a href="https://www.trivenipowertransmission.com/contact.html" class="sheet__item sheet__item--sm"><span>Contact</span>
+                <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- SUB panel (filled from <template>s) -->
+        <div class="sheet__panel" id="subPanel"></div>
+      </div>
+    </div>
+
+    <div class="sheet__foot">
+      <a href="#" data-brochure class="sheet__cta">
+        <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 2V10M7 10L3.5 6.5M7 10L10.5 6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2 12H12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        Brochure
+      </a>
+    </div>
+  </aside>
+
+  <!-- Sheet sub-panel templates -->
+  <template id="tpl-about">
+    <div class="sub__intro">
+      <h4>About Us</h4>
+    </div>
+    <a href="https://www.trivenipowertransmission.com/about.html" class="sub__feature">
+      <span class="sub__feature-tag">About</span>
+      <span class="sub__feature-title">Read our story</span>
+      <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="sub__group">
+      <a href="https://www.trivenipowertransmission.com/about.html#company-overview" class="sub__link sheet__item--leaf"><span class="row-text">Overview</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/about.html#mission-vision" class="sub__link sheet__item--leaf"><span class="row-text">Mission</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/about.html#purpose-priorities" class="sub__link sheet__item--leaf"><span class="row-text">Purpose</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/about.html#what-we-do" class="sub__link sheet__item--leaf"><span class="row-text">What we do</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/about.html#capabilities" class="sub__link sheet__item--leaf"><span class="row-text">Capabilities</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/about.html#leadership" class="sub__link sheet__item--leaf"><span class="row-text">Leadership</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/milestones.html" class="sub__link sheet__item--leaf"><span class="row-text">Milestones</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/about.html#awards-recognition" class="sub__link sheet__item--leaf"><span class="row-text">Awards</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/about.html#certifications" class="sub__link sheet__item--leaf"><span class="row-text">Certifications</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </template>
+
+  <template id="tpl-products">
+    <div class="sub__intro">
+      <h4>Products</h4>
+      <p>Fifty years of gear engineering, from planetary drives to 70 MW turbine gearboxes.</p>
+    </div>
+    <a href="https://www.trivenipowertransmission.com/products.html" class="sub__feature">
+      <span class="sub__feature-tag">Featured</span>
+      <span class="sub__feature-title">Explore all products</span>
+      <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="sub__group">
+      <h5>High-Speed</h5>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=steam-turbine-generator" class="sub__link sub__link--leaf"><span class="row-text">Steam Turbine Generator</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=gas-turbine-generator" class="sub__link sub__link--leaf"><span class="row-text">Gas Turbine Generator</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=ig-compressor-gear-unit" class="sub__link sub__link--leaf"><span class="row-text">Integrally Geared Compressor</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=compressor-gearbox" class="sub__link sub__link--leaf"><span class="row-text">Compressor Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=pump-gearbox" class="sub__link sub__link--leaf"><span class="row-text">Pump Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=blower" class="sub__link sub__link--leaf"><span class="row-text">Blower Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=id-fd-fan" class="sub__link sub__link--leaf"><span class="row-text">ID/FD Fan Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="sub__group">
+      <h5>Niche Slow Speed</h5>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=hydel-gearbox" class="sub__link sub__link--leaf"><span class="row-text">Hydel Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=reciprocating-compressor-pump" class="sub__link sub__link--leaf"><span class="row-text">Reciprocating Compressor/Pump</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=extruder" class="sub__link sub__link--leaf"><span class="row-text">Extruder</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=agitator" class="sub__link sub__link--leaf"><span class="row-text">Agitator</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="sub__group">
+      <h5>Special Gear System</h5>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=marine" class="sub__link sub__link--leaf"><span class="row-text">Marine</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=test-rig" class="sub__link sub__link--leaf"><span class="row-text">Test Rig</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html?product=planetary-gearbox" class="sub__link sub__link--leaf"><span class="row-text">Planetary Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="sub__group">
+      <h5>Design Type</h5>
+      <a href="https://www.trivenipowertransmission.com/products.html#pr-design-types" class="sub__link sub__link--leaf"><span class="row-text">Double Helical Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html#pr-design-types" class="sub__link sub__link--leaf"><span class="row-text">Single Helical Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html#pr-design-types" class="sub__link sub__link--leaf"><span class="row-text">Co-axial Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html#pr-design-types" class="sub__link sub__link--leaf"><span class="row-text">Epicyclic Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html#pr-design-types" class="sub__link sub__link--leaf"><span class="row-text">Spiral Bevel Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="https://www.trivenipowertransmission.com/products.html#pr-design-types" class="sub__link sub__link--leaf"><span class="row-text">Combination Gearbox</span>
+        <svg class="chev arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </template>
+
+  <template id="tpl-investors">
+    <div class="sub__intro">
+      <h4>Investors</h4>
+      <p>Results, governance and shareholder information.</p>
+    </div>
+    <div class="sub__group">
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/investors-overview.html#inv-overview"><span class="row-text">Overview</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/financials.html"><span class="row-text">Financials</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/financials.html?q=annual-subsidiaries"><span class="row-text">Annual Reports - Subsidiaries</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/corporate-governance.html"><span class="row-text">Corporate Governance</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/shareholders-information.html?q=shareHolding-pattern"><span class="row-text">Shareholding Pattern</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/shareholders-information.html"><span class="row-text">Shareholders Information</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/shareholders-information.html?q=stock-exchange-filings"><span class="row-text">Stock Exchange Filings</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/shareholders-information.html?q=clause-46-of-lodr"><span class="row-text">Disclosures under Regulation 46 of the LODR</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/shareholders-information.html?q=agm-transcript"><span class="row-text">Annual General Meeting Transcript</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/investors-overview.html#invContactTitle"><span class="row-text">Investor Contact</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/shareholders-information.html?q=shareholding-service"><span class="row-text">Shareholders Contact</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </template>
+
+  <template id="tpl-solutions">
+    <div class="sub__intro">
+      <h4>Industry &amp; Applications</h4>
+      <p>Gearboxes engineered for each application across nine critical industries.</p>
+    </div>
+    <a href="https://www.trivenipowertransmission.com/#industries" class="sub__feature">
+      <span class="sub__feature-tag">Coverage</span>
+      <span class="sub__feature-title">See all industries</span>
+      <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="sub__group">
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/industries/oil-gas.html"><span class="row-text">Oil &amp; Gas</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/industries/petrochemicals.html"><span class="row-text">Petrochemical &amp; Refinery</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/industries/sugar-distillery.html"><span class="row-text">Sugar &amp; Distillery</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/defence/"><span class="row-text">Marine</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/industries/steel.html"><span class="row-text">Steel</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/industries/cement.html"><span class="row-text">Cement</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/industries/fertilizer.html"><span class="row-text">Chemicals &amp; Fertilisers</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/industries/paper.html"><span class="row-text">Paper</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="sub__link sub__link--leaf" href="https://www.trivenipowertransmission.com/industries/power-generation.html"><span class="row-text">Power Generation</span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </template>
+
+  <main class="site-main">
+    <div class="hero-pin">
+    <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Triveni Power Transmission Limited">
+
+      <!-- Per-slide background media - one is active at a time.
+           Each <source> ships a desktop src + a data-mobile-src; hero.js
+           swaps to the mobile clip on viewports <= 768px before play. -->
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__bg" data-bg="0" aria-hidden="false">
+          <video class="hero__video"
+                 muted loop playsinline autoplay preload="auto"
+                 poster="assests/banner01.webp"
+                 data-mobile-poster="assests/m-banner01.webp"
+                 aria-hidden="true">
+            <source src="assests/tptl-banner-01.mp4"
+                    data-mobile-src="assests/m-tptl-banner-01.mp4"
+                    type="video/mp4">
+          </video>
+        </div>
+        <div class="hero__bg" data-bg="1" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assests/m-new-banner-home.webp">
+            <img class="hero__image" src="assests/new-banner-home.webp" alt="New Banner Home" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__bg" data-bg="2" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assests/m-banner-2.webp">
+            <img class="hero__image" src="assests/banner-2.webp" alt="Banner 2" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__bg" data-bg="3" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assests/m-any-brand-any-make-anywhere.webp">
+            <img class="hero__image" src="assests/banner04.webp" alt="Banner04" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__bg" data-bg="4" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assests/m-engineered-for-the-forces-that-protect-ext.webp">
+            <img class="hero__image" src="assests/banner05.webp" alt="Banner05" decoding="async">
+          </picture>
+        </div>
+        <div class="hero__overlay"></div>
+      </div>
+
+      <!-- Slides (text only) -->
+      <div class="hero__slides" aria-live="polite">
+
+        <article class="hero__slide" data-slide="0" aria-hidden="false" aria-roledescription="slide" aria-label="1 of 5">
+          <h1 class="hero__title">50 Years of<br><span class="hero__title-accent">Engineering Excellence</span></h1>
+          <p class="hero__sub">For over 50 years, Triveni Power Transmission Limited (TPTL) has delivered precision-engineered gearbox solutions that keep the world's most demanding industrial machinery moving.</p>
+          <div class="hero__ctas">
+            <a class="hero__btn hero__btn--primary hero__btn--accent" href="https://www.trivenipowertransmission.com/about.html">About us</a>
           </div>
         </article>
 
-        <!-- Card 2 -->
-        <article class="awards7__card" role="listitem" tabindex="0"
-                 data-full="assests/award-2-marcom-gold-mockup-v5-img.jpg" data-title="MUSE Creative Awards 2026 – Silver Winner">
-          <figure class="awards7__media">
-            <img src="assests/award-2-marcom-gold-mockup-v5-img.jpg" alt="MUSE Creative Awards 2026 Silver statuette and Silver Winner plaque" decoding="async">
-          </figure>
-          <div class="awards7__body">
-            <span class="awards7__tag">MUSE Creative Awards · 2026</span>
-            <h3 class="awards7__title">Silver Winner</h3>
-            <p class="awards7__desc">Honoured by the MUSE Creative Awards for creative excellence in brand and digital communication.</p>
-            <button type="button" class="awards7__cta">View award <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <article class="hero__slide" data-slide="1" aria-hidden="true" aria-roledescription="slide" aria-label="2 of 5">
+          <h2 class="hero__title">Reliability That Drives<br><span class="hero__title-accent">Industrial Performance Worldwide</span></h2>
+          <p class="hero__sub">High-speed gear systems engineered and manufactured for the world's most demanding industrial applications.</p>
+          <div class="hero__ctas">
+            <a class="hero__btn hero__btn--primary hero__btn--accent" href="https://www.trivenipowertransmission.com/products.html">Explore new products</a>
           </div>
         </article>
 
-        <!-- Card 3 -->
-        <article class="awards7__card" role="listitem" tabindex="0"
-                 data-full="assests/award-3-marcom-gold-mockup-v5-img.jpg" data-title="MarCom Awards 2026 – Gold Level Winner Certificate">
-          <figure class="awards7__media">
-            <img src="assests/award-3-marcom-gold-mockup-v5-img.jpg" alt="Framed MarCom Awards 2026 Gold Level Winner certificate" decoding="async">
-          </figure>
-          <div class="awards7__body">
-            <span class="awards7__tag">MarCom Awards · AMCP</span>
-            <h3 class="awards7__title">Gold Level Winner Certificate</h3>
-            <p class="awards7__desc">Official certificate awarded to Triveni Power Transmission Limited by AMCP.</p>
-            <button type="button" class="awards7__cta">View certificate <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <article class="hero__slide" data-slide="2" aria-hidden="true" aria-roledescription="slide" aria-label="3 of 5">
+          <h2 class="hero__title">Trusted by<br><span class="hero__title-accent">Global OEMs</span></h2>
+          <p class="hero__sub">A preferred partner trusted by global original equipment manufacturers (OEMs) delivering engineered gear systems for critical applications where reliability, performance, and long service life are essential.</p>
+          <div class="hero__ctas">
+            <a class="hero__btn hero__btn--primary hero__btn--accent" href="#industries">Industries we serve</a>
           </div>
         </article>
 
-        <!-- Card 4 : CII (placeholder image — replace assests/award-4-cii-placeholder.jpg later) -->
-        <article class="awards7__card" role="listitem" tabindex="0"
-                 data-full="assests/award-4-cii-placeholder.jpg" data-title="CII">
-          <figure class="awards7__media">
-            <img src="assests/award-4-cii-placeholder.jpg" alt="CII award image placeholder" decoding="async">
-          </figure>
-          <div class="awards7__body">
-            <span class="awards7__tag">Confederation of Indian Industry</span>
-            <h3 class="awards7__title">CII</h3>
-            <p class="awards7__desc">Award details and image to be added.</p>
-            <button type="button" class="awards7__cta">View award <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+        <article class="hero__slide" data-slide="3" aria-hidden="true" aria-roledescription="slide" aria-label="4 of 5">
+          <h2 class="hero__title">Any Brand<br>Any Make<br><span class="hero__title-accent">Anywhere</span></h2>
+          <p class="hero__sub">Maximising performance, reliability and lifecycle value across your installed base.</p>
+          <div class="hero__ctas">
+            <a class="hero__btn hero__btn--primary hero__btn--accent" href="https://www.trivenipowertransmission.com/aftermarket.html">Explore aftermarket solutions</a>
+          </div>
+        </article>
+
+        <article class="hero__slide" data-slide="4" aria-hidden="true" aria-roledescription="slide" aria-label="5 of 5">
+          <h2 class="hero__title">Engineered for the<br><span class="hero__title-accent">Forces That Protect</span></h2>
+          <p class="hero__sub">Critical gear systems engineered never to fail, as the world's naval and defence forces demand.</p>
+          <div class="hero__ctas">
+            <a class="hero__btn hero__btn--primary hero__btn--accent" href="https://www.trivenipowertransmission.com/defence/">Explore defence capabilities</a>
           </div>
         </article>
 
       </div>
-    </div>
-  </section>
 
-  <!-- Lightbox (same as option 6) -->
+      <!-- Bottom bar - controls (left, aligned with logo) + scroll hint (right, aligned with Catalogue CTA) -->
+      <div class="hero__bottom">
+        <div class="hero__controls" role="group" aria-label="Slider controls">
+          <button type="button" class="hero__dot" data-go="0" aria-label="Show slide 1" aria-current="true">
+            <span class="hero__dot-fill" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="hero__dot" data-go="1" aria-label="Show slide 2">
+            <span class="hero__dot-fill" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="hero__dot" data-go="2" aria-label="Show slide 3">
+            <span class="hero__dot-fill" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="hero__dot" data-go="3" aria-label="Show slide 4">
+            <span class="hero__dot-fill" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="hero__dot" data-go="4" aria-label="Show slide 5">
+            <span class="hero__dot-fill" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <a href="#proof" class="hero__scroll-hint" aria-label="Scroll down to next section">
+          <span class="hero__scroll-mouse" aria-hidden="true">
+            <span class="hero__scroll-wheel"></span>
+          </span>
+          <span class="hero__scroll-label">Scroll down</span>
+        </a>
+      </div>
+    </section>
+
+
+    <!-- ===== HOME SECTIONS (cloned from trivenipowertransmission.com) ===== -->
+    <!-- =========================================================
+         COMPANY POSITIONING - Partners for the Long Run
+         (Swapped above Stats: positioning anchors the brand story
+          immediately after the hero, then the numbers reinforce it.)
+         ========================================================= -->
+    <section class="positioning" id="positioning" aria-labelledby="posTitle">
+      <div class="positioning__aurora" aria-hidden="true">
+        <div class="positioning__aurora-layer positioning__aurora-layer--a"></div>
+        <div class="positioning__aurora-layer positioning__aurora-layer--b"></div>
+      </div>
+      <!-- Sticky-scroll stage:
+           Video pins to the viewport while the user scrolls; the black band
+           slides up over it as scroll progresses, then continues past so
+           the video shows again at the bottom. -->
+      <div class="positioning__stage">
+        <!-- Two stacked video elements crossfade at the loop point so
+             playback feels seamless even though the source clip's last
+             frame doesn't match the first. positioning.js drives it. -->
+        <video class="positioning__bg-video positioning__bg-video--a"
+               src="assests/partners-for-the-long-run.mp4"
+               muted playsinline preload="none"
+               aria-label="Triveni Power Transmission Limited facility at dusk"></video>
+        <video class="positioning__bg-video positioning__bg-video--b"
+               src="assests/partners-for-the-long-run.mp4"
+               muted playsinline preload="none"
+               aria-hidden="true"></video>
+
+        <!-- Black band - 50yr logo left · heading + body + CTA right -->
+        <div class="positioning__band">
+          <div class="positioning__band-inner">
+            <div class="positioning__band-left">
+              <svg class="positioning__years-logo" role="img" aria-label="Triveni Power Transmission Limited, 50 Years of Engineering Excellence" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91.7 40.8">
+                <defs>
+                  <style>
+                    .pyl-orange { fill: #f58220; }
+                    .pyl-txt { fill: #ededed; font-family: "Raleway", var(--font-display); font-weight: 700; }
+                    .pyl-txt-sm { font-size: 5px; }
+                    .pyl-txt-lg { font-size: 6.9px; }
+                  </style>
+                </defs>
+                <g>
+                  <path class="pyl-orange" d="M34.2,28.8c-2.2-2.1-3.4-5.1-3.4-8.2s1.2-6,3.4-8.2c2.2-2.2,5.2-3.4,8.2-3.4s6,1.2,8.2,3.4c2.2,2.1,3.4,5.1,3.4,8.2h0c0,.1,1,.1,1,.1h0c0-3.4-1.3-6.7-3.7-9-2.3-2.3-5.6-3.7-8.9-3.7-3.3,0-6.6,1.3-8.9,3.7-2.3,2.3-3.7,5.6-3.7,8.9,0,3.3,1.3,6.6,3.7,8.9,2.3,2.3,5.6,3.7,8.9,3.7h0v-1h0c-3,0-6-1.2-8.2-3.4h0Z"/>
+                  <path class="pyl-orange" d="M30,33c-.9-.9-1.7-1.9-2.4-3-.2-.4-.5-.8-.7-1.1h0c0,.3-.2.7-.3,1h0c0,0,0,.2-.1.2h0c-.5,1.4-1.3,2.7-2.3,3.8-2.1,2.4-5.1,3.9-8.2,4.2-3.1.3-6.4-.6-8.9-2.6-2.4-1.8-4.1-4.6-4.6-7.6h-1c.5,3.3,2.4,6.3,5,8.4,2.3,1.8,5.2,2.8,8.1,2.9h.5c.3,0,.6,0,1,0,3.4-.3,6.7-2,8.9-4.5.9-1,1.7-2.2,2.2-3.5.6.9,1.4,1.8,2.2,2.6,1.7,1.7,3.8,3.1,6,4s4.7,1.4,7.1,1.4v-1c-2.3,0-4.6-.5-6.7-1.3-2.1-.9-4.1-2.2-5.7-3.8h0Z"/>
+                  <path class="pyl-orange" d="M15.3,32.1c-1.7.2-3.3-.3-4.6-1.4-.9-.7-1.7-1.8-2.1-2.9h-1c.5,1.4,1.4,2.7,2.5,3.6,1.5,1.2,3.4,1.8,5.3,1.6,1.9-.2,3.7-1.1,4.9-2.5,1.3-1.4,2-3.3,1.9-5.2,0-1.9-.9-3.7-2.2-5.1-1.4-1.3-3.2-2.1-5.1-2.2-1.9,0-3.8.6-5.2,1.9-1,.9-1.8,2-2.2,3.3h1c.4-1,1-1.9,1.8-2.6,1.2-1.1,2.9-1.7,4.5-1.6,1.6,0,3.2.7,4.4,1.9,1.2,1.2,1.9,2.8,1.9,4.4,0,1.7-.5,3.3-1.6,4.5-1.1,1.2-2.6,2-4.3,2.2h0Z"/>
+                  <path class="pyl-orange" d="M4.4,27.9c.5,2.4,1.9,4.5,3.8,6,2.1,1.6,4.8,2.5,7.4,2.2,2.6-.2,5.2-1.5,6.9-3.5,1.3-1.5,2.2-3.3,2.5-5.2,0-.4.1-.8.1-1.1,0-.3,0-.6,0-1,0-.1,0-.2,0-.3,0-.3,0-.6-.1-.9,0-.1,0-.2,0-.3-.2-1.2-.6-2.4-1.3-3.4-.5-.8-1-1.5-1.7-2.2-1.9-1.9-4.5-3-7.1-3.1-2.7,0-5.3.9-7.3,2.7-1.6,1.5-2.8,3.4-3.3,5.6h1c.5-1.9,1.5-3.6,2.9-4.9,1.8-1.6,4.2-2.5,6.6-2.4,2.4,0,4.8,1.1,6.5,2.8,1.4,1.4,2.3,3.2,2.7,5.1h0c0,0,0,0,0,.1,0,0,0,.1,0,.1,0,.4,0,.7,0,1.1.1,2.4-.8,4.8-2.4,6.6-1.6,1.8-3.9,3-6.3,3.2-2.4.2-4.9-.5-6.8-2-1.7-1.3-2.9-3.2-3.4-5.2h-1,0Z"/>
+                  <path class="pyl-orange" d="M55.9,15c.7,1.8,1.1,3.7,1.1,5.6h0v.2c.3,0,.7,0,1,0v-.2h0c0-2-.4-4.1-1.2-5.9s-1.9-3.6-3.4-5.1c-1.4-1.4-3.2-2.6-5-3.4-1.9-.8-3.9-1.2-6-1.2-2,0-4.1.4-6,1.2-1.9.8-3.6,1.9-5,3.4-1.4,1.4-2.6,3.2-3.4,5.1-.7,1.6-1,3.3-1.1,5h0c-.5-.9-1-1.8-1.7-2.6h0c.2-1.1.5-2.1,1-3.2.9-2.1,2.2-4.1,3.8-5.7s3.6-2.9,5.7-3.8c2.1-.9,4.4-1.3,6.7-1.3s4.6.5,6.7,1.3c2.1.9,4.1,2.2,5.7,3.8,1.6,1.6,2.9,3.6,3.8,5.7.9,2.1,1.3,4.4,1.3,6.7h0c.3.1.7.1,1,0h0c0-2.5-.5-4.9-1.4-7.2s-2.3-4.3-4-6c-1.7-1.7-3.8-3.1-6-4-2.2-.9-4.7-1.4-7.1-1.4-2.4,0-4.9.5-7.1,1.4-2.2.9-4.3,2.3-6,4-1.7,1.7-3.1,3.8-4,6-.4.9-.6,1.8-.9,2.7h0c-1.2-1.3-2.6-2.2-4.2-2.9-1.6-.7-3.3-1.1-5-1.1-1.7,0-3.4.2-5,.8-.1,0-.2,0-.4.1l.5-4.1h16v-1H10.1c0,0-.1,0-.2,0-.1,0-.2,0-.3.1-.2.1-.3.4-.3.6l-.6,4.7c-.8.4-1.5.9-2.2,1.4l.8-6.5c0-.4.1-.7.3-1.1.2-.3.4-.6.7-.8.3-.2.7-.4,1-.5.2,0,.4,0,.6,0h16.3v-1H9.8c-.2,0-.5,0-.7,0-.5.1-.9.3-1.3.6-.4.3-.7.7-1,1.1s-.4.9-.4,1.4l-1,7.6h0c-1,.9-1.8,2-2.5,3.2l1.4-11.2c.1-.7.3-1.5.7-2.1s.9-1.2,1.5-1.7c.6-.5,1.3-.8,2-1,.4,0,.7-.2,1.1-.2.2,0,.4,0,.6,0h16.1v-1H10.1c-.2,0-.4,0-.7,0-.4,0-.9,0-1.3.2-.8.2-1.6.6-2.3,1.1-.7.5-1.2,1.2-1.7,1.9-.4.7-.7,1.6-.8,2.4l-2,15.7h1c.4-2.1,1.4-4.2,2.8-5.8.3-.4.7-.8,1.1-1.2,0,0,0,0,0,0,.7-.6,1.4-1.1,2.2-1.5.4-.2.7-.4,1.1-.5.3-.1.6-.2.8-.4,1.5-.5,3.1-.8,4.7-.8,1.6,0,3.2.4,4.6,1s2.8,1.5,3.9,2.6c.2.2.4.4.5.6h0c.3.3.6.7.8,1,0,0,0,0,0,0,1.1,1.5,1.8,3.2,2.1,5.1h0c0,0,0,.1,0,.2,0,0,0,.2,0,.3,0,.4.2.7.3,1.1.2.5.3,1.1.5,1.6,0,.1.1.3.2.4.8,1.7,1.9,3.3,3.2,4.6,1.4,1.4,3.2,2.6,5.1,3.4,1.9.8,3.9,1.2,6,1.2v-1c-1.9,0-3.8-.4-5.6-1.1-1.8-.7-3.4-1.8-4.7-3.2-1.4-1.4-2.4-3-3.2-4.7-.4-.9-.6-1.8-.8-2.7,0,0,0,0,0,0h0c0,0,0,0,0-.1-.2-.9-.3-1.8-.3-2.7,0-1.9.4-3.8,1.1-5.6.7-1.8,1.8-3.4,3.2-4.7,1.3-1.4,3-2.4,4.7-3.2,1.8-.7,3.7-1.1,5.6-1.1s3.8.4,5.6,1.1c1.8.7,3.4,1.8,4.7,3.2,1.3,1.4,2.4,3,3.2,4.7h0Z"/>
+                </g>
+                <text class="pyl-txt pyl-txt-lg" transform="translate(44.3 33)"><tspan x="0" y="0">ENGINEERING</tspan></text>
+                <text class="pyl-txt pyl-txt-lg" transform="translate(44.2 39.3)"><tspan x="0" y="0">EXCELLENCE</tspan></text>
+                <text class="pyl-txt pyl-txt-sm" transform="translate(43.7 26.5)"><tspan x="0" y="0">YEARS OF</tspan></text>
+              </svg>
+
+            </div>
+
+            <div class="positioning__band-right">
+              <h2 id="posTitle" class="positioning__title">Your Partner for the <em>Long Run</em></h2>
+              <p class="positioning__body">Triveni Power Transmission Limited delivers engineered gear systems and lifecycle solutions for leading OEMs, EPCs and industrial operators worldwide. Its capabilities span the full asset lifecycle, from new equipment and retrofits to replacements, upgrades and long-term aftermarket services.</p>
+              <p class="positioning__body positioning__body--muted">Each gearbox is developed for its intended application and operating environment. Nearly five decades of domain expertise, combined with proprietary technology, underpin solutions deployed across some of the world's most demanding industrial sectors.</p>
+              <a class="positioning__cta positioning__cta--who" href="https://www.trivenipowertransmission.com/about.html">
+                Who we are
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div><!-- /.hero-pin -->
+
+    <!-- =========================================================
+         STATS - By the Numbers
+         Glowing colored numbers + outline icon + outcome label.
+         Count-up + reveal animation on scroll into view.
+         ========================================================= -->
+    <section class="stats" id="proof" aria-label="Triveni Power Transmission Limited by the numbers">
+      <div class="stats__liquid" id="statsLiquid" aria-hidden="true"></div>
+      <div class="stats__container">
+
+        <header class="stats__header">
+          <h2 class="stats__headline">Our <em>Expanse</em></h2>
+        </header>
+
+        <ul class="stats__grid">
+
+          <li class="stats__cell">
+            <span class="stats__num"
+                  data-count-to="50"
+                  data-suffix="+ Years"
+                  aria-label="50 plus years">0</span>
+            <p class="stats__label">of engineering excellence.</p>
+          </li>
+
+          <li class="stats__cell">
+            <span class="stats__num"
+                  data-count-to="450"
+                  data-suffix="+">0</span>
+            <p class="stats__label">employees.</p>
+          </li>
+
+          <li class="stats__cell">
+            <span class="stats__num"
+                  data-count-to="14000"
+                  data-format="comma"
+                  data-suffix="+"
+                  aria-label="14,000 plus">0</span>
+            <p class="stats__label">installations across <b>80+</b> countries.</p>
+          </li>
+
+          <li class="stats__cell">
+            <span class="stats__num"
+                  data-count-to="50"
+                  data-suffix="+ GW">0</span>
+            <p class="stats__label">installed gear capacity.</p>
+          </li>
+
+          <li class="stats__cell">
+            <span class="stats__num"
+                  data-count-to="1400"
+                  data-format="comma"
+                  data-suffix="+">0</span>
+            <p class="stats__label">replacements of <b>90+</b> global gearbox brands.</p>
+          </li>
+
+          <li class="stats__cell stats__cell--compound">
+            <div class="stats__num-row">
+              <span class="stats__num"
+                    data-count-to="100"
+                    data-suffix=" MW">0</span>
+              <span class="stats__sep">/</span>
+              <span class="stats__num"
+                    data-count-to="100000"
+                    data-format="comma"
+                    data-suffix=" RPM">0</span>
+            </div>
+            <p class="stats__label">testing in our own facilities.</p>
+          </li>
+
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         INDUSTRIES - 4 colored vertical rows + detail panel
+         ========================================================= -->
+    <section class="industries" id="industries" aria-labelledby="indTitle">
+      <div class="industries__container">
+
+        <header class="industries__header">
+          <h2 id="indTitle" class="industries__title">Performance that Powers <em>Critical Industries</em></h2>
+          <p class="industries__body">Our gearbox solutions are built to the operational demands of critical industries and customised to your application, environment and performance requirements.</p>
+        </header>
+
+        <div class="industries__stack">
+
+          <article class="industries__row" data-industry="oil-gas" data-active="false"
+                   style="--ind-bg:#FFFFFF; --ind-fg:#231F20; --ind-accent:#F58220;">
+            <div class="industries__row-left">
+              <button type="button" class="industries__row-head"
+                aria-expanded="false" aria-controls="ind-body-oil-gas">
+                <span class="industries__row-title">Oil &amp; Gas</span>
+                <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <div class="industries__row-body" id="ind-body-oil-gas">
+                <div class="industries__row-body-inner">
+                  <p class="industries__row-snippet">Gear systems for upstream, midstream and downstream operations, including offshore platforms and floating production vessels.</p>
+                  <a class="industries__cta" href="https://www.trivenipowertransmission.com/industries/oil-gas.html">Explore oil &amp; gas solutions <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="industries__row-image" aria-hidden="true">
+              <img src="assests/petrochemical.webp" alt="Petrochemical" decoding="async">
+            </div>
+          </article>
+
+          <article class="industries__row" data-industry="petrochemical" data-active="false"
+                   style="--ind-bg:#FCEFD9; --ind-fg:#231F20; --ind-accent:#F58220;">
+            <div class="industries__row-left">
+              <button type="button" class="industries__row-head"
+                aria-expanded="false" aria-controls="ind-body-petrochemical">
+                <span class="industries__row-title">Petrochemical &amp; Refinery</span>
+                <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <div class="industries__row-body" id="ind-body-petrochemical">
+                <div class="industries__row-body-inner">
+                  <p class="industries__row-snippet">Gear systems built for the hazardous, extreme temperature and continuous process environments of refineries and petrochemical plants.</p>
+                  <a class="industries__cta" href="https://www.trivenipowertransmission.com/industries/petrochemicals.html">Explore petrochemical &amp; refinery solutions <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="industries__row-image" aria-hidden="true">
+              <img src="assests/oil-gas.webp" alt="Oil Gas" decoding="async">
+            </div>
+          </article>
+
+          <article class="industries__row" data-industry="sugar-distillery" data-active="false"
+                   style="--ind-bg:#FBE5D0; --ind-fg:#231F20; --ind-accent:#F58220;">
+            <div class="industries__row-left">
+              <button type="button" class="industries__row-head"
+                aria-expanded="false" aria-controls="ind-body-sugar-distillery">
+                <span class="industries__row-title">Sugar &amp; Distillery</span>
+                <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <div class="industries__row-body" id="ind-body-sugar-distillery">
+                <div class="industries__row-body-inner">
+                  <p class="industries__row-snippet">Power transmission for the high-torque, shock-intensive and continuous processing of sugar and distillery operations.</p>
+                  <a class="industries__cta" href="https://www.trivenipowertransmission.com/industries/sugar-distillery.html">Explore sugar &amp; distillery solutions <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="industries__row-image" aria-hidden="true">
+              <img src="assests/sugar-distillery.webp" alt="Sugar Distillery" decoding="async">
+            </div>
+          </article>
+
+          <article class="industries__row" data-industry="marine" data-active="false"
+                   style="--ind-bg:#F8C99B; --ind-fg:#231F20; --ind-accent:#9C4A0E;">
+            <div class="industries__row-left">
+              <button type="button" class="industries__row-head"
+                aria-expanded="false" aria-controls="ind-body-marine">
+                <span class="industries__row-title">Marine</span>
+                <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <div class="industries__row-body" id="ind-body-marine">
+                <div class="industries__row-body-inner">
+                  <p class="industries__row-snippet">Propulsion and power transmission systems for commercial maritime and naval operations worldwide.</p>
+                  <a class="industries__cta" href="https://www.trivenipowertransmission.com/defence/">Explore marine solutions <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="industries__row-image" aria-hidden="true">
+              <img src="assests/marine.webp" alt="Marine" decoding="async">
+            </div>
+          </article>
+
+          <article class="industries__row" data-industry="steel" data-active="false"
+                   style="--ind-bg:#F58220; --ind-fg:#FFFFFF; --ind-accent:#231F20;">
+            <div class="industries__row-left">
+              <button type="button" class="industries__row-head"
+                aria-expanded="false" aria-controls="ind-body-steel">
+                <span class="industries__row-title">Steel</span>
+                <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <div class="industries__row-body" id="ind-body-steel">
+                <div class="industries__row-body-inner">
+                  <p class="industries__row-snippet">Gearboxes engineered for rolling mills, continuous casting operations, material handling systems and utility equipment like pumps and compressors.</p>
+                  <a class="industries__cta" href="https://www.trivenipowertransmission.com/industries/steel.html">Explore steel solutions <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </div>
+            <div class="industries__row-image" aria-hidden="true">
+              <img src="assests/process-industries.webp" alt="Process Industries" decoding="async">
+            </div>
+          </article>
+
+          <!-- ============================================
+               Hidden group - revealed by 'View more' pill
+               ============================================ -->
+          <div class="industries__more-rows" id="industries-more" hidden>
+
+            <article class="industries__row" data-industry="cement" data-active="false"
+                     style="--ind-bg:#D86E16; --ind-fg:#FFFFFF; --ind-accent:#231F20;">
+              <div class="industries__row-left">
+                <button type="button" class="industries__row-head"
+                  aria-expanded="false" aria-controls="ind-body-cement">
+                  <span class="industries__row-title">Cement</span>
+                  <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="industries__row-body" id="ind-body-cement">
+                  <div class="industries__row-body-inner">
+                    <p class="industries__row-snippet">Gear systems for vertical roller mills, kiln drives, roller presses, cement mills, and process fans, delivering reliable performance in demanding cement plant operations.</p>
+                    <a class="industries__cta" href="https://www.trivenipowertransmission.com/industries/cement.html">Explore cement solutions <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+              <div class="industries__row-image" aria-hidden="true">
+                <img src="assests/cement.webp" alt="Cement" decoding="async">
+              </div>
+            </article>
+
+            <article class="industries__row" data-industry="fertiliser" data-active="false"
+                     style="--ind-bg:#9C4A0E; --ind-fg:#FFFFFF; --ind-accent:#F58220;">
+              <div class="industries__row-left">
+                <button type="button" class="industries__row-head"
+                  aria-expanded="false" aria-controls="ind-body-fertiliser">
+                  <span class="industries__row-title">Chemicals &amp; Fertilisers</span>
+                  <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="industries__row-body" id="ind-body-fertiliser">
+                  <div class="industries__row-body-inner">
+                    <p class="industries__row-snippet">Gear systems for compressors, pumps, reactor agitators, granulators, and other critical process equipment, engineered for reliable operation in continuous chemical and fertiliser production environments.</p>
+                    <a class="industries__cta" href="https://www.trivenipowertransmission.com/industries/fertilizer.html">Explore chemicals &amp; fertilisers solutions <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+              <div class="industries__row-image" aria-hidden="true">
+                <img src="assests/fertiliser.webp" alt="Fertiliser" decoding="async">
+              </div>
+            </article>
+
+            <article class="industries__row" data-industry="paper" data-active="false"
+                     style="--ind-bg:#5C2D08; --ind-fg:#FFFFFF; --ind-accent:#F58220;">
+              <div class="industries__row-left">
+                <button type="button" class="industries__row-head"
+                  aria-expanded="false" aria-controls="ind-body-paper">
+                  <span class="industries__row-title">Paper</span>
+                  <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="industries__row-body" id="ind-body-paper">
+                  <div class="industries__row-body-inner">
+                    <p class="industries__row-snippet">Gear systems for paper machine drives, pulp processing equipment, pumps, agitators, and auxiliary systems, engineered for reliable operation in continuous paper manufacturing processes.</p>
+                    <a class="industries__cta" href="https://www.trivenipowertransmission.com/industries/paper.html">Explore paper solutions <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+              <div class="industries__row-image" aria-hidden="true">
+                <img src="assests/paper.webp" alt="Paper" decoding="async">
+              </div>
+            </article>
+
+            <article class="industries__row" data-industry="power" data-active="false"
+                     style="--ind-bg:#231F20; --ind-fg:#FFFFFF; --ind-accent:#F58220;">
+              <div class="industries__row-left">
+                <button type="button" class="industries__row-head"
+                  aria-expanded="false" aria-controls="ind-body-power">
+                  <span class="industries__row-title">Power Generation</span>
+                  <svg class="industries__row-plus" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <path class="industries__row-plus-v" d="M12 5v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                </button>
+                <div class="industries__row-body" id="ind-body-power">
+                  <div class="industries__row-body-inner">
+                    <p class="industries__row-snippet">Gear systems for steam turbines, gas turbines, hydro turbines, pumps, compressors, and auxiliary equipment, supporting reliable power generation across conventional, cleantech and renewable energy applications.</p>
+                    <a class="industries__cta" href="https://www.trivenipowertransmission.com/industries/power-generation.html">Explore power generation solutions <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+              <div class="industries__row-image" aria-hidden="true">
+                <img src="assests/power-generation.webp" alt="Power Generation" decoding="async">
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- View more / View less pill - toggles the hidden 4 rows above -->
+        <div class="industries__more-actions">
+          <button type="button" class="industries__more-pill"
+                  aria-expanded="false" aria-controls="industries-more">
+            <span class="industries__more-pill-label">View more industries</span>
+            <svg class="industries__more-pill-chev" viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         AFTERMARKET - Any Brand. Any Make. Anywhere.
+         Bechtel-style split: LHS text · RHS 2×2 service cards
+         Looping video background with dark tint.
+         ========================================================= -->
+    <section class="aftermarket" id="aftermarket" aria-labelledby="afterTitle">
+
+      <div class="aftermarket__bg" aria-hidden="true">
+        <video autoplay muted loop playsinline preload="none"
+               poster="assests/any-brand-any-make-any-where.webp">
+          <source src="assests/any-brand-any-make-any-where.mp4" type="video/mp4">
+        </video>
+        <div class="aftermarket__tint"></div>
+      </div>
+
+      <div class="aftermarket__container">
+
+        <!-- LHS - intro text -->
+        <div class="aftermarket__intro">
+          <h2 id="afterTitle" class="aftermarket__title">
+            Any Brand<br>
+            Any Make<br>
+            <em>Anywhere</em>
+          </h2>
+          <p class="aftermarket__body">
+            Our aftermarket solutions are designed to maximise gearbox performance, reliability and lifecycle value across the entire installed base, including third-party and legacy gearboxes across industries.
+          </p>
+          <a class="hero__btn hero__btn--primary aftermarket__cta" href="https://www.trivenipowertransmission.com/aftermarket.html">Explore aftermarket solutions</a>
+        </div>
+
+        <!-- RHS - Services carousel (Bechtel-style single card + side arrows) -->
+        <div class="aftermarket__cards">
+          <div class="aftermarket__carousel" id="afterCarousel" aria-roledescription="carousel" aria-label="Aftermarket Solutions">
+
+            <button type="button" class="aftermarket__nav aftermarket__nav--prev" id="afterPrev" aria-label="Previous service">
+              <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="aftermarket__stack">
+
+              <article class="aftermarket__card" data-slide="0" aria-hidden="false" aria-roledescription="slide" aria-label="1 of 4">
+                <figure class="aftermarket__card-media">
+                  <img src="assests/repair-and-refurbishment.webp" alt="Repair And Refurbishment" decoding="async">
+                </figure>
+                <div class="aftermarket__card-content">
+                  <h3 class="aftermarket__card-title">Repair &amp; Refurbishment</h3>
+                  <p class="aftermarket__card-desc">Restore performance, minimise downtime.</p>
+                  <div class="aftermarket__card-footer">
+                    <div class="aftermarket__dots" role="group" aria-label="Slide indicators">
+                      <button type="button" class="aftermarket__dot" data-go="0" aria-current="true" aria-label="Show service 1"></button>
+                      <button type="button" class="aftermarket__dot" data-go="1" aria-label="Show service 2"></button>
+                      <button type="button" class="aftermarket__dot" data-go="2" aria-label="Show service 3"></button>
+                      <button type="button" class="aftermarket__dot" data-go="3" aria-label="Show service 4"></button>
+                    </div>
+                    <a class="aftermarket__card-cta" href="https://www.trivenipowertransmission.com/aftermarket.html" aria-label="Explore Repair &amp; Refurbishment">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="aftermarket__card" data-slide="1" aria-hidden="true" aria-roledescription="slide" aria-label="2 of 4">
+                <figure class="aftermarket__card-media">
+                  <img src="assests/reverse-engineering-and-drop-in-replacement.webp" alt="Reverse Engineering And Drop In Replacement" decoding="async">
+                </figure>
+                <div class="aftermarket__card-content">
+                  <h3 class="aftermarket__card-title">Reverse Engineering &amp;<br>Drop-in Replacement</h3>
+                  <p class="aftermarket__card-desc">Any make, any model, dimensionally identical.</p>
+                  <div class="aftermarket__card-footer">
+                    <div class="aftermarket__dots" role="group" aria-label="Slide indicators">
+                      <button type="button" class="aftermarket__dot" data-go="0" aria-label="Show service 1"></button>
+                      <button type="button" class="aftermarket__dot" data-go="1" aria-current="true" aria-label="Show service 2"></button>
+                      <button type="button" class="aftermarket__dot" data-go="2" aria-label="Show service 3"></button>
+                      <button type="button" class="aftermarket__dot" data-go="3" aria-label="Show service 4"></button>
+                    </div>
+                    <a class="aftermarket__card-cta" href="https://www.trivenipowertransmission.com/aftermarket.html" aria-label="Explore Reverse Engineering &amp; Drop-in Replacement">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="aftermarket__card" data-slide="2" aria-hidden="true" aria-roledescription="slide" aria-label="3 of 4">
+                <figure class="aftermarket__card-media">
+                  <img src="assests/upgrades-and-lifecycle-extension.webp" alt="Upgrades And Lifecycle Extension" decoding="async">
+                </figure>
+                <div class="aftermarket__card-content">
+                  <h3 class="aftermarket__card-title">Upgrades &amp; Lifecycle Extension</h3>
+                  <p class="aftermarket__card-desc">Power uprating, speed modification, efficiency gains.</p>
+                  <div class="aftermarket__card-footer">
+                    <div class="aftermarket__dots" role="group" aria-label="Slide indicators">
+                      <button type="button" class="aftermarket__dot" data-go="0" aria-label="Show service 1"></button>
+                      <button type="button" class="aftermarket__dot" data-go="1" aria-label="Show service 2"></button>
+                      <button type="button" class="aftermarket__dot" data-go="2" aria-current="true" aria-label="Show service 3"></button>
+                      <button type="button" class="aftermarket__dot" data-go="3" aria-label="Show service 4"></button>
+                    </div>
+                    <a class="aftermarket__card-cta" href="https://www.trivenipowertransmission.com/aftermarket.html" aria-label="Explore Upgrades &amp; Lifecycle Extension">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="aftermarket__card" data-slide="3" aria-hidden="true" aria-roledescription="slide" aria-label="4 of 4">
+                <figure class="aftermarket__card-media">
+                  <img src="assests/field-services-and-condition-monitoring.webp" alt="Field Services And Condition Monitoring" decoding="async">
+                </figure>
+                <div class="aftermarket__card-content">
+                  <h3 class="aftermarket__card-title">Field Services</h3>
+                  <p class="aftermarket__card-desc">On-site engineering and remote diagnostics.</p>
+                  <div class="aftermarket__card-footer">
+                    <div class="aftermarket__dots" role="group" aria-label="Slide indicators">
+                      <button type="button" class="aftermarket__dot" data-go="0" aria-label="Show service 1"></button>
+                      <button type="button" class="aftermarket__dot" data-go="1" aria-label="Show service 2"></button>
+                      <button type="button" class="aftermarket__dot" data-go="2" aria-label="Show service 3"></button>
+                      <button type="button" class="aftermarket__dot" data-go="3" aria-current="true" aria-label="Show service 4"></button>
+                    </div>
+                    <a class="aftermarket__card-cta" href="https://www.trivenipowertransmission.com/aftermarket.html" aria-label="Explore Field Services &amp; Condition Monitoring">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+
+            <button type="button" class="aftermarket__nav aftermarket__nav--next" id="afterNext" aria-label="Next service">
+              <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         THE ENGINEERING INSIDE - proprietary technology proof
+         Dark band (matches Partners for the Long Run aurora bg).
+         LHS: stacked headline + body · RHS: 5 tilted ticket cards.
+         ========================================================= -->
+    <section class="engineering" id="engineering" aria-labelledby="engTitle">
+
+      <div class="engineering__aurora" aria-hidden="true">
+        <div class="engineering__aurora-layer engineering__aurora-layer--a"></div>
+        <div class="engineering__aurora-layer engineering__aurora-layer--b"></div>
+      </div>
+
+      <div class="engineering__container">
+
+        <!-- LHS - headline + lead paragraph + CTA -->
+        <div class="engineering__intro">
+          <h2 id="engTitle" class="engineering__title">Engineering That Delivers <em>Reliability</em></h2>
+          <p class="engineering__body">
+            Every gearbox is engineered around real-world operating conditions with proprietary technology, advanced engineering tools, and continuous innovation from our European R&amp;D team. Our integrated framework involves design, manufacturing, and validation that builds reliability across configurations and site conditions while delivering global standards across critical industrial applications.
+          </p>
+          <a class="hero__btn hero__btn--primary hero__btn--accent engineering__cta" href="https://www.trivenipowertransmission.com/manufacturing-excellence.html">Explore manufacturing excellence</a>
+        </div>
+
+        <!-- RHS - 5 sticky-stack cards (overlay on scroll) with topical icons -->
+        <ol class="engineering__cards" role="list">
+
+          <li class="engineering__card-slot" style="--i: 0;">
+            <article class="engineering__card">
+              <div class="engineering__card-head">
+                <span class="engineering__card-icon" aria-hidden="true">
+                  <img src="assests/the-engineering-inside/engineering-and-design-excellence-icon.svg" alt="Engineering And Design Excellence Icon">
+                </span>
+                <h3 class="engineering__card-title">Engineering &amp; Design Excellence</h3>
+              </div>
+              <div class="engineering__card-body">
+                <p class="engineering__card-desc">We design high-speed gearboxes to the specific demands of your application and industry. Our engineering, research and development and new product teams work in CREO 3D, ANSYS, XL Rotor, KISSsoft, Triveni Gear Suite and HydroDyn to deliver precision built for every requirement.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="engineering__card-slot" style="--i: 1;">
+            <article class="engineering__card">
+              <div class="engineering__card-head">
+                <span class="engineering__card-icon" aria-hidden="true">
+                  <img src="assests/the-engineering-inside/customised-solutions-icon.svg" alt="Customised Solutions Icon">
+                </span>
+                <h3 class="engineering__card-title">Customised Solutions</h3>
+              </div>
+              <div class="engineering__card-body">
+                <p class="engineering__card-desc">Every gearbox we build is made to your exact specification, from new builds and built-to-print orders to replacements, upgrades and full lifecycle support. Each one is designed, not adapted.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="engineering__card-slot" style="--i: 2;">
+            <article class="engineering__card">
+              <div class="engineering__card-head">
+                <span class="engineering__card-icon" aria-hidden="true">
+                  <img src="assests/the-engineering-inside/application-diversity-icon.svg" alt="Application Diversity Icon">
+                </span>
+                <h3 class="engineering__card-title">Application Diversity</h3>
+              </div>
+              <div class="engineering__card-body">
+                <p class="engineering__card-desc">Our gear systems support a wide range of rotating and process equipment, including steam and gas turbines, compressors, pumps, blowers, fans, mills, extruders, and agitators across diverse industrial applications.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="engineering__card-slot" style="--i: 3;">
+            <article class="engineering__card">
+              <div class="engineering__card-head">
+                <span class="engineering__card-icon" aria-hidden="true">
+                  <img src="assests/the-engineering-inside/reliability-and-durability-icon.svg" alt="Reliability And Durability Icon">
+                </span>
+                <h3 class="engineering__card-title">Reliability &amp; Durability</h3>
+              </div>
+              <div class="engineering__card-body">
+                <p class="engineering__card-desc">Reliability is engineered into every stage of the product lifecycle from design and manufacturing to testing and validation. Built to recognised international standards, every gearbox is produced with precision, a controlled assembly process, and a rigorous quality verification.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="engineering__card-slot" style="--i: 4;">
+            <article class="engineering__card">
+              <div class="engineering__card-head">
+                <span class="engineering__card-icon" aria-hidden="true">
+                  <img src="assests/the-engineering-inside/lifecycle-support-icon.svg" alt="Lifecycle Support Icon">
+                </span>
+                <h3 class="engineering__card-title">Lifecycle Support</h3>
+              </div>
+              <div class="engineering__card-body">
+                <p class="engineering__card-desc">Supporting your assets throughout their operating life, from commissioning and maintenance to upgrades, replacements, and performance improvements. We remain the single engineering team across the full life cycle of your asset.</p>
+              </div>
+            </article>
+          </li>
+
+        </ol>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         FROM PRECISION TO PREDICTION - digital lifecycle pillar
+         Bechtel-style top split (title+CTA / body) + 4-card slider.
+         ========================================================= -->
+    <section class="prediction" id="prediction" aria-labelledby="predTitle">
+
+
+      <div class="prediction__container">
+
+        <!-- Top split row -->
+        <div class="prediction__intro">
+
+          <div class="prediction__intro-left">
+            <h2 id="predTitle" class="prediction__title">
+              A Connected Digital Ecosystem<br><em>Predict. Prevent. Perform.</em>
+            </h2>
+          </div>
+
+          <div class="prediction__intro-right">
+            <p class="prediction__body">
+              Wherever you operate, our engineers are within reach. Our digital ecosystem gives you real-time visibility, support on demand and direct access to decades of high-speed gearing expertise.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Card slider -->
+        <div class="prediction__cards" id="predictionCards">
+
+          <div class="prediction__cards-head">
+            <div class="prediction__cards-nav" role="group" aria-label="Slider navigation">
+              <button type="button" class="prediction__nav-btn" id="predPrev" aria-label="Previous capability">
+                <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="prediction__nav-btn" id="predNext" aria-label="Next capability">
+                <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="prediction__track" id="predictionTrack" role="list">
+
+            <article class="prediction__card" role="listitem">
+              <figure class="prediction__card-media">
+                <img src="assests/digital-ecosystem/xperia-ar.webp" alt="Xperia Ar" decoding="async">
+              </figure>
+              <div class="prediction__card-content">
+                <h3 class="prediction__card-title">Xperia: AR-led training for installation, commissioning, and maintenance.</h3>
+                <a class="prediction__card-cta" href="https://www.trivenipowertransmission.com/digital-ecosystem.html" aria-label="Explore digital ecosystem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="prediction__card" role="listitem">
+              <figure class="prediction__card-media">
+                <img src="assests/digital-ecosystem/smart-manufacturing.webp" alt="Smart Manufacturing" decoding="async">
+              </figure>
+              <div class="prediction__card-content">
+                <h3 class="prediction__card-title">IoT enabled smart manufacturing with integrated human machine systems.</h3>
+                <a class="prediction__card-cta" href="https://www.trivenipowertransmission.com/digital-ecosystem.html" aria-label="Explore digital ecosystem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="prediction__card" role="listitem">
+              <figure class="prediction__card-media">
+                <img src="assests/digital-ecosystem/remote-diagnostics.webp" alt="Remote Diagnostics" decoding="async">
+              </figure>
+              <div class="prediction__card-content">
+                <h3 class="prediction__card-title">Live remote monitoring and troubleshooting, with our engineers whenever you need them.</h3>
+                <a class="prediction__card-cta" href="https://www.trivenipowertransmission.com/digital-ecosystem.html" aria-label="Explore digital ecosystem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+            <article class="prediction__card" role="listitem">
+              <figure class="prediction__card-media">
+                <img src="assests/digital-ecosystem/salesforce-crm.webp" alt="Salesforce Crm" decoding="async">
+              </figure>
+              <div class="prediction__card-content">
+                <h3 class="prediction__card-title">Performance reports and engineering insights, delivered digitally.</h3>
+                <a class="prediction__card-cta" href="https://www.trivenipowertransmission.com/digital-ecosystem.html" aria-label="Explore digital ecosystem">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+              </div>
+            </article>
+
+          </div>
+
+          <div class="prediction__dots" role="tablist" aria-label="Slider position">
+            <button type="button" class="prediction__dot" data-go="0" aria-current="true"  aria-label="Go to slide 1"></button>
+            <button type="button" class="prediction__dot" data-go="2" aria-current="false" aria-label="Go to slide 3"></button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         ENGINEERED FOR THE FORCES THAT PROTECT - Defence pillar
+         Naval image backdrop with 5 glassmorphic floating fact-cards
+         ========================================================= -->
+    <section class="defence" id="defence" aria-labelledby="defenceTitle">
+
+      <div class="defence__bg" aria-hidden="true">
+        <img src="assests/defence-naval.webp" alt="Defence Naval" loading="lazy" decoding="async">
+        <div class="defence__tint"></div>
+        <div class="defence__glow defence__glow--a"></div>
+        <div class="defence__glow defence__glow--b"></div>
+      </div>
+
+      <div class="defence__container">
+
+        <header class="defence__header">
+          <h2 id="defenceTitle" class="defence__title">
+            Engineered for the<br><em>Forces that Protect</em>
+          </h2>
+          <p class="defence__body">
+            Delivering contemporary engineering solutions for Defence and naval applications, backed by advanced manufacturing, indigenous technology, and strategic collaborations with leading global Defence partners.
+          </p>
+          <a href="https://www.trivenipowertransmission.com/defence/" class="defence__cta">Explore defence capabilities</a>
+        </header>
+
+        <div class="defence__stage">
+
+          <article class="defence__card defence__card--1" data-active="true">
+            <span class="defence__card-icon" aria-hidden="true">
+              <img src="assests/engineered-for-the-forces-that-protect/own-ip-icon.svg" alt="Own Ip Icon">
+            </span>
+            <p class="defence__card-text">
+              <strong>Advanced engineering, indigenous technologies, and world-class manufacturing</strong> to deliver mission-critical solutions for Defence and marine applications.
+            </p>
+          </article>
+
+          <article class="defence__card defence__card--2">
+            <span class="defence__card-icon" aria-hidden="true">
+              <img src="assests/engineered-for-the-forces-that-protect/partnership-with-wartsila-icon.svg" alt="Partnership With Wartsila Icon">
+            </span>
+            <p class="defence__card-text">
+              Collaboration with <strong>Leading Global OEM</strong> for naval propulsion shafting solution
+            </p>
+          </article>
+
+          <article class="defence__card defence__card--3">
+            <span class="defence__card-icon" aria-hidden="true">
+              <img src="assests/engineered-for-the-forces-that-protect/24-metre-long-shaft-icon.svg" alt="24 Metre Long Shaft Icon">
+            </span>
+            <p class="defence__card-text">
+              <strong>State-of-the-art manufacturing infrastructure</strong> for machining shafts up to 23 metres long with flange diameters up to 2 metres.
+            </p>
+          </article>
+
+          <article class="defence__card defence__card--4">
+            <span class="defence__card-icon" aria-hidden="true">
+              <img src="assests/engineered-for-the-forces-that-protect/open-to-foreign-oem-icon.svg" alt="Open To Foreign Oem Icon">
+            </span>
+            <p class="defence__card-text">
+              <strong>Marine Technology Solutions</strong> for Propulsion Gearboxes, Propulsion Shafting Systems, Special Pumps and Fin Stabilisers
+            </p>
+          </article>
+
+          <article class="defence__card defence__card--5">
+            <span class="defence__card-icon" aria-hidden="true">
+              <img src="assests/engineered-for-the-forces-that-protect/dgqa-registered-icon.svg" alt="Dgqa Registered Icon">
+            </span>
+            <p class="defence__card-text">
+              <strong>Registered with the DGQA</strong> as an approved supplier to the Indian Navy
+            </p>
+          </article>
+
+          <!-- Mobile-only: shared text panel filled by JS with the
+               active card's content. Hidden on tablet/desktop. -->
+          <div class="defence__panel" id="defencePanel" aria-live="polite"></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         PROOF, AT FULL SPEED - featured case studies (sticky stack)
+         ========================================================= -->
+    <section class="proof" id="case-studies" aria-labelledby="proofTitle">
+
+      <div class="proof__container">
+
+        <!-- Heading only -->
+        <div class="proof__intro">
+          <h2 id="proofTitle" class="proof__title">Precision at <em>Full Speed</em></h2>
+        </div>
+
+        <!-- Slider: head row (counter + arrows) + scroll-snap track -->
+        <div class="proof__slider" id="proofSlider">
+
+          <div class="proof__slider-head">
+            <span class="proof__counter" aria-hidden="true">
+              <strong id="proofCounterCurrent">01</strong> / <span id="proofCounterTotal">03</span>
+            </span>
+            <div class="proof__nav" role="group" aria-label="Case study navigation">
+              <button type="button" class="proof__nav-btn" id="proofPrev" aria-label="Previous case study">
+                <!-- Chevron centroid at (12,12) so it sits in the optical
+                     center of the round button (was 13,12 — looked off). -->
+                <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="proof__nav-btn" id="proofNext" aria-label="Next case study">
+                <svg viewBox="0 0 24 24" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="proof__track" id="proofTrack" role="list">
+
+            <article class="proof__card" role="listitem">
+              <figure class="proof__card-media">
+                <img src="assests/oil-gas-compressor-drive.webp" alt="Oil Gas Compressor Drive" decoding="async">
+              </figure>
+              <div class="proof__card-content">
+                <span class="proof__card-tag">Oil &amp; Gas · Compressor Drive</span>
+                <h3 class="proof__card-title">Replaced a critical compressor gearbox under shutdown constraints, delivering a drop-in solution with improved reliability and reduced lead time.</h3>
+                <a class="proof__card-cta" href="https://www.trivenipowertransmission.com/case-studies/case-study-process-air-compressor-gearbox.pdf" target="_blank" rel="noopener">
+                  Read the full case study
+                  <span class="proof__card-cta-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+
+            <article class="proof__card" role="listitem">
+              <figure class="proof__card-media">
+                <img src="assests/power-generation-steam-turbine-drive.webp" alt="Power Generation Steam Turbine Drive" decoding="async">
+              </figure>
+              <div class="proof__card-content">
+                <span class="proof__card-tag">Power Generation · Steam Turbine Drive</span>
+                <h3 class="proof__card-title">Delivered a high performance steam turbine gearbox upgrade within the existing installation footprint, enabling increased power capacity without any foundation or layout changes.</h3>
+                <a class="proof__card-cta" href="https://www.trivenipowertransmission.com/case-studies/case-study-steam-turbine-drive-gearbox-paper-mill.pdf" target="_blank" rel="noopener">
+                  Read the full case study
+                  <span class="proof__card-cta-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+
+            <article class="proof__card" role="listitem">
+              <figure class="proof__card-media">
+                <img src="assests/marine-defence-naval-propulsion.webp" alt="Marine Defence Naval Propulsion" decoding="async">
+              </figure>
+              <div class="proof__card-content">
+                <span class="proof__card-tag">Power Generation · Hydel Case Study</span>
+                <h3 class="proof__card-title">Hydroelectric Gearbox (Turkey)</h3>
+                <p class="proof__card-desc">Identified the root cause of repeated gearbox failures and engineered a long-term reliability solution</p>
+                <a class="proof__card-cta" href="https://www.trivenipowertransmission.com/case-studies/case-study-hydel-gearbox-turkey.pdf" target="_blank" rel="noopener">
+                  Read the full case study
+                  <span class="proof__card-cta-arrow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                  </span>
+                </a>
+              </div>
+            </article>
+
+          </div><!-- / .proof__track -->
+
+          <div class="proof__dots" role="tablist" aria-label="Slider position">
+            <button type="button" class="proof__dot" data-go="0" aria-current="true"  aria-label="Go to slide 1"></button>
+            <button type="button" class="proof__dot" data-go="1" aria-current="false" aria-label="Go to slide 2"></button>
+            <button type="button" class="proof__dot" data-go="2" aria-current="false" aria-label="Go to slide 3"></button>
+          </div>
+
+        </div><!-- / .proof__slider -->
+
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         AWARDS & RECOGNITION (same as index-option-7.html)
+         css/home-awards.css · js/awards-option7.js · js/awards-liquid.js
+         ========================================================= -->
+    <section class="awards3" id="awards" aria-labelledby="awards3-title">
+      <div class="awards3__glow" aria-hidden="true"></div>
+      <div class="awards3__liquid" aria-hidden="true"></div>
+
+      <div class="awards3__container">
+
+        <header class="awards3__header">
+          <h2 class="awards3__title" id="awards3-title">Awards &amp; <em>Recognition</em></h2>
+        </header>
+
+        <div class="awards7__grid" role="list">
+
+          <!-- Card 1 -->
+          <article class="awards7__card" role="listitem" tabindex="0"
+                   data-full="assests/award-1-marcom-gold-mockup-v5-img.jpg" data-title="MarCom Awards 2026 – Gold Level Winner">
+            <figure class="awards7__media">
+              <img src="assests/award-1-marcom-gold-mockup-v5-img.jpg" alt="MarCom Awards 2026 Gold statuette" decoding="async">
+            </figure>
+            <div class="awards7__body">
+              <span class="awards7__tag">MarCom Awards · 2026</span>
+              <h3 class="awards7__title">Gold Level Winner</h3>
+              <p class="awards7__desc">Honoured by the MarCom Awards for creative excellence in website design and digital communication.</p>
+              <button type="button" class="awards7__cta">View award <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="awards7__card" role="listitem" tabindex="0"
+                   data-full="assests/award-2-marcom-gold-mockup-v5-img.jpg" data-title="MUSE Creative Awards 2026 – Silver Winner">
+            <figure class="awards7__media">
+              <img src="assests/award-2-marcom-gold-mockup-v5-img.jpg" alt="MUSE Creative Awards 2026 Silver statuette and Silver Winner plaque" decoding="async">
+            </figure>
+            <div class="awards7__body">
+              <span class="awards7__tag">MUSE Creative Awards · 2026</span>
+              <h3 class="awards7__title">Silver Winner</h3>
+              <p class="awards7__desc">Honoured by the MUSE Creative Awards for creative excellence in brand and digital communication.</p>
+              <button type="button" class="awards7__cta">View award <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            </div>
+          </article>
+
+          <!-- Card 3 : CII (placeholder image — replace assests/award-4-cii-placeholder.jpg later) -->
+          <article class="awards7__card" role="listitem" tabindex="0"
+                   data-full="assests/award-4-cii-placeholder.jpg" data-title="CII">
+            <figure class="awards7__media">
+              <img src="assests/award-4-cii-placeholder.jpg" alt="CII award image placeholder" decoding="async">
+            </figure>
+            <div class="awards7__body">
+              <span class="awards7__tag">Confederation of Indian Industry</span>
+              <h3 class="awards7__title">CII</h3>
+              <p class="awards7__desc">Award details and image to be added.</p>
+              <button type="button" class="awards7__cta">View award <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONNECT - "Let's Start the Conversation" CTA panel
+         ========================================================= -->
+    <section class="connect" id="connect" aria-labelledby="connectTitle">
+      <div class="connect__liquid" id="connectLiquid" aria-hidden="true"></div>
+      <div class="connect__container">
+        <div class="connect__panel">
+
+          <div class="connect__content">
+            <h2 id="connectTitle" class="connect__title">
+              Let's Start the <em>Conversation</em>
+            </h2>
+            <p class="connect__body">
+              Tell us your requirement. We will evaluate, engineer and deliver the right solution for your application and operating conditions, on your timeline.
+            </p>
+
+            <div class="connect__ctas" role="group" aria-label="Contact options">
+              <a class="connect__cta connect__cta--accent" href="https://www.trivenipowertransmission.com/contact.html?tab=quote">
+                <span class="connect__cta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <path d="M14 2v6h6"/>
+                    <path d="M9 13h6M9 17h6M9 9h2"/>
+                  </svg>
+                </span>
+                <span class="connect__cta-label">Request a quote</span>
+              </a>
+
+              <a class="connect__cta" href="https://www.trivenipowertransmission.com/contact.html?tab=quote&amp;category=Aftermarket%20%26%20spares">
+                <span class="connect__cta-icon" aria-hidden="true">
+                  <!-- Gearbox / cog icon -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </span>
+                <span class="connect__cta-label">Evaluate my gearbox</span>
+              </a>
+
+              <a class="connect__cta" href="https://www.trivenipowertransmission.com/contact.html?tab=enquiry&amp;category=Aftermarket%20%26%20spares">
+                <span class="connect__cta-icon" aria-hidden="true">
+                  <!-- Wrench / aftermarket icon (moved from Evaluate my gearbox) -->
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+                  </svg>
+                </span>
+                <span class="connect__cta-label">Contact aftermarket</span>
+              </a>
+
+              <a class="connect__cta" href="#" data-brochure>
+                <span class="connect__cta-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+                    <path d="M7 10l5 5 5-5"/>
+                    <path d="M12 15V3"/>
+                  </svg>
+                </span>
+                <span class="connect__cta-label">Brochure</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="connect__visual" aria-hidden="true">
+            <div class="connect__visual-glow"></div>
+            <div class="connect__mark-wrap">
+              <div class="connect__mark-tilt">
+                <img class="connect__mark" src="assests/t-mark.webp" alt="T Mark" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+
+  <!-- =========================================================
+       FOOTER - glowing column footer (Triveni)
+       ========================================================= -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer__glow" aria-hidden="true"></div>
+
+    <div class="footer__container">
+
+      <div class="footer__top">
+
+        <!-- Brand block -->
+        <div class="footer__brand">
+          <a href="#" class="footer__logo" aria-label="Triveni Power Transmission Limited home">
+            <img class="logo-img logo-img--on-dark" src="assests/tptl-logo-white.svg" alt="Triveni Power Transmission Limited" width="135" height="43">
+        <img class="logo-img logo-img--on-light" src="assests/tptl-logo.svg" alt="Tptl Logo" aria-hidden="true" width="135" height="43">
+          </a>
+          <p class="footer__tagline">50 Years of Engineering Excellence</p>
+          <p class="footer__copy">Engineering excellence in gear systems for over 50 years, powering 14,000+ critical installations across 80+ countries.</p>
+          <address class="footer__address">
+            Triveni Power Transmission Limited.<br>
+            1,2,3 Belagola Industrial Area, Metagalli Post,<br>
+            K.R.S. Road, Mysuru-570 016<br>
+            <a href="tel:+918214286500">+91-821-4286500</a>, <a href="tel:+918214286501">4286501</a>
+          </address>
+        </div>
+
+        <!-- Link columns -->
+        <nav class="footer__cols" aria-label="Footer navigation">
+
+          <div class="footer__col">
+            <h3 class="footer__col-title">Products</h3>
+            <ul class="footer__list">
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-high-speed">High-Speed</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-niche-slow-speed">Niche Slow Speed</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/products.html#pr-special-gear">Special Gear System</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__col-title">Solutions</h3>
+            <ul class="footer__list">
+              <li><a href="https://www.trivenipowertransmission.com/aftermarket.html">Aftermarket</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/built-to-print.html">Built-to-Print</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/defence/">Defence</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/digital-ecosystem.html">Digital Ecosystem</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/manufacturing-excellence.html">Manufacturing Excellence</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/knowledge-centre.html">Knowledge Centre</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__col-title">Industries</h3>
+            <ul class="footer__list">
+              <li><a href="https://www.trivenipowertransmission.com/industries/oil-gas.html">Oil &amp; Gas</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/petrochemicals.html">Petrochemical &amp; Refinery</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/sugar-distillery.html">Sugar &amp; Distillery</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/defence/">Marine</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/steel.html">Steel</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/cement.html">Cement</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/fertilizer.html">Chemicals &amp; Fertilisers</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/paper.html">Paper</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/industries/power-generation.html">Power Generation</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__col-title">Company</h3>
+            <ul class="footer__list">
+              <li><a href="https://www.trivenipowertransmission.com/about.html#company-overview">Overview</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#mission-vision">Mission</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#purpose-priorities">Purpose</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#what-we-do">What we do</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#capabilities">Capabilities</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#leadership">Leadership</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/milestones.html">Milestones</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#awards-recognition">Awards</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/about.html#certifications">Certifications</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/careers.html">Careers</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h3 class="footer__col-title">Connect</h3>
+            <ul class="footer__list">
+              <li><a href="https://www.trivenipowertransmission.com/investors-overview.html">Investors</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/media.html">Media</a></li>
+              <li><a href="https://www.trivenipowertransmission.com/contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+        </nav>
+      </div>
+
+      <!-- Bottom row -->
+      <div class="footer__bottom">
+        <p class="footer__legal">
+          © <span class="footer__year">2026</span> Triveni Power Transmission Limited &nbsp;·&nbsp; All rights reserved.
+        </p>
+
+        <ul class="footer__legal-links" aria-label="Legal">
+          <li><a href="https://www.trivenipowertransmission.com/terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="https://www.trivenipowertransmission.com/privacy.html">Privacy Policy</a></li>
+          <li><a href="https://www.trivenipowertransmission.com/cookies.html">Cookies Policy</a></li>
+          <li><a href="https://www.trivenipowertransmission.com/disclaimer.html">Disclaimer</a></li>
+        </ul>
+
+        <ul class="footer__social" aria-label="Social">
+          <li>
+            <a href="https://www.linkedin.com/company/trivenipowertransmission" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 4h4v16H4zM6 2.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5zM10 8h3.6v2.2h.05c.5-.95 1.7-1.95 3.5-1.95 3.75 0 4.45 2.45 4.45 5.65V20H18v-5.3c0-1.27-.02-2.9-1.77-2.9-1.77 0-2.04 1.38-2.04 2.81V20H10z" fill="currentColor"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/profile.php?id=61563154053740" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.87.24-1.46 1.5-1.46H17V3.96c-.28-.04-1.23-.12-2.35-.12-2.33 0-3.92 1.42-3.92 4.03V10H8v3h2.73v8z" fill="currentColor"/>
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.youtube.com/@TriveniPowerTransmission" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21.6 7.2a2.5 2.5 0 00-1.76-1.77C18.27 5 12 5 12 5s-6.27 0-7.84.43A2.5 2.5 0 002.4 7.2C2 8.78 2 12 2 12s0 3.22.4 4.8a2.5 2.5 0 001.76 1.77C5.73 19 12 19 12 19s6.27 0 7.84-.43a2.5 2.5 0 001.76-1.77C22 15.22 22 12 22 12s0-3.22-.4-4.8zM10 15V9l5 3-5 3z" fill="currentColor"/>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- Awards popup (used by the Awards & Recognition section) -->
   <div class="awards-lightbox" id="awardsLightbox" role="dialog" aria-modal="true" aria-label="Award preview" hidden>
     <button class="awards-lightbox__close" type="button" aria-label="Close">&times;</button>
     <figure class="awards-lightbox__figure">
@@ -101,7 +1995,217 @@
     </figure>
   </div>
 
-  <script src="js/awards-option7.js?v=4"></script>
-  <script src="js/awards-liquid.js"></script>
+  <script src="js/tptl/vendor/gsap.min.js" defer></script>
+  <script src="js/tptl/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/tptl/nav.min.js" defer></script>
+  <script src="js/tptl/search.min.js" defer></script>
+  <script src="js/tptl/hero.min.js" defer></script>
+  <script src="js/tptl/stats.min.js" defer></script>
+  <script src="js/tptl/positioning.min.js" defer></script>
+  <script src="js/tptl/industries.min.js" defer></script>
+  <script src="js/tptl/aftermarket.min.js" defer></script>
+  <script src="js/tptl/prediction.min.js" defer></script>
+  <script src="js/tptl/defence.min.js" defer></script>
+  <script src="js/tptl/proof.min.js" defer></script>
+  <script src="js/tptl/connect.min.js" defer></script>
+  <script src="js/awards-option7.js?v=4" defer></script>
+  <script src="js/awards-liquid.js" defer></script>
+  <script src="js/home-awards.js?v=1" defer></script>
+
+<!-- Lazily load the decorative liquid background (three.js ~600KB) only
+       when the user scrolls near the first liquid section, so it never
+       blocks the initial home-page load. -->
+  <script>
+  (function () {
+    var firstLiquid = document.getElementById('statsLiquid');
+    if (!firstLiquid) return;
+    var done = false;
+    function load() {
+      if (done) return; done = true;
+      var t = document.createElement('script');
+      t.src = 'js/tptl/vendor/three.min.js';
+      t.onload = function () {
+        var le = document.createElement('script');
+        le.src = 'js/tptl/liquid-ether.min.js';
+        document.body.appendChild(le);
+      };
+      document.body.appendChild(t);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        for (var i = 0; i < es.length; i++) {
+          if (es[i].isIntersecting) { io.disconnect(); load(); break; }
+        }
+      }, { rootMargin: '700px 0px' });
+      io.observe(firstLiquid);
+    } else {
+      window.addEventListener('scroll', load, { once: true, passive: true });
+      setTimeout(load, 5000);
+    }
+  })();
+  </script>
+
+  <!-- Global section - 3.5-card horizontal slider -->
+  <script>
+  (function () {
+    'use strict';
+    var track   = document.getElementById('globalTrack');
+    var prevBtn = document.getElementById('globalPrev');
+    var nextBtn = document.getElementById('globalNext');
+    var dotsEl  = document.getElementById('globalDots');
+    if (!track) return;
+
+    var dots = dotsEl ? Array.from(dotsEl.querySelectorAll('.global__dot')) : [];
+
+    /* Width of one card + its gap = one scroll step */
+    function stepWidth() {
+      var card = track.querySelector('.global__card');
+      if (!card) return 300;
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 12;
+      return card.offsetWidth + gap;
+    }
+
+    /* Nearest integer card index for current scroll position */
+    function getIndex() {
+      return Math.round(track.scrollLeft / stepWidth());
+    }
+
+    /*
+     * 3 dots → 5 cards mapping:
+     *   dot 0 = cards 0-1   (data-go 0)
+     *   dot 1 = cards 2     (data-go 2)
+     *   dot 2 = cards 3-4   (data-go 4)
+     */
+    function cardToDot(cardIdx) {
+      if (cardIdx <= 1) return 0;
+      if (cardIdx === 2) return 1;
+      return 2;
+    }
+
+    function updateDots(cardIdx) {
+      var active = cardToDot(cardIdx);
+      dots.forEach(function (d, i) {
+        d.setAttribute('aria-current', String(i === active));
+      });
+    }
+
+    /* Arrow clicks */
+    if (prevBtn) prevBtn.addEventListener('click', function () {
+      track.scrollBy({ left: -stepWidth(), behavior: 'smooth' });
+    });
+    if (nextBtn) nextBtn.addEventListener('click', function () {
+      track.scrollBy({ left: stepWidth(), behavior: 'smooth' });
+    });
+
+    /* Dot clicks - data-go holds the target card index */
+    dots.forEach(function (dot) {
+      dot.addEventListener('click', function () {
+        var target = parseInt(dot.dataset.go, 10) || 0;
+        track.scrollTo({ left: target * stepWidth(), behavior: 'smooth' });
+      });
+    });
+
+    /* Sync dots on scroll */
+    track.addEventListener('scroll', function () {
+      updateDots(getIndex());
+    }, { passive: true });
+  })();
+  </script>
+
+  <!-- Page loader - dismiss only once BOTH the window has loaded AND the
+       hero video is buffered enough to play through. This avoids the
+       "still poster sitting there because autoplay is starved" flash on
+       mobile - the user sees the loader until the video is genuinely
+       ready, then we explicitly start playback. -->
+  <script>
+  (function () {
+    'use strict';
+    var loader = document.getElementById('page-loader');
+    var arc    = document.getElementById('ldrArc');
+    if (!loader) return;
+
+    var dismissed   = false;
+    var winLoaded   = (document.readyState === 'complete');
+    var videoReady  = false;
+    var heroVideo   = document.querySelector('.hero__video');
+
+    /* If there's no hero video on the page, behave like before. */
+    if (!heroVideo) videoReady = true;
+
+    /* Dismiss as soon as the hero video has its first frame — no need to
+       wait for the whole page (window.load) or for the clip to fully buffer
+       (canplaythrough), which made the first load feel slow on mobile. */
+    function maybeDismiss() {
+      if (videoReady) dismiss();
+    }
+
+    function dismiss() {
+      if (dismissed) return;
+      dismissed = true;
+
+      /* Tell the hero carousel it can start now, from slide 1. The flag covers
+         the race where a fast load dismisses the loader before the deferred
+         hero.js has attached its event listener. */
+      window.__tptlHeroStart = true;
+      document.dispatchEvent(new CustomEvent('tptl:loader-done'));
+
+      /* Ensure the hero video starts playing the moment we hide the loader.
+         iOS Safari needs muted+playsinline+autoplay (already set in markup)
+         AND for the data to be ready. We've waited for canplaythrough, so
+         play() should resolve. If it rejects (very rare), we ignore. */
+      if (heroVideo) {
+        try {
+          var p = heroVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(function(){});
+        } catch (e) {}
+      }
+
+      /* 1. Kill CSS animation so the transition takes control */
+      if (arc) {
+        arc.style.animation        = 'none';
+        arc.style.transition       = 'stroke-dashoffset 500ms cubic-bezier(0.4,0,0.2,1)';
+        arc.style.strokeDashoffset = '0';   /* sweep arc to 100% */
+      }
+
+      /* 2. After arc completes, slide loader out */
+      setTimeout(function () {
+        loader.classList.add('is-done');
+        /* 3. Remove node - can never block interaction */
+        setTimeout(function () {
+          if (loader.parentNode) loader.parentNode.removeChild(loader);
+        }, 750);
+      }, 540);
+    }
+
+    /* Track window.load */
+    if (winLoaded) {
+      /* Already loaded by the time this script ran */
+      maybeDismiss();
+    } else {
+      window.addEventListener('load', function () {
+        winLoaded = true;
+        maybeDismiss();
+      });
+    }
+
+    /* Track video readiness — first frame is enough; the clip keeps buffering
+       in the background while it plays. */
+    if (heroVideo) {
+      var markReady = function () { videoReady = true; maybeDismiss(); };
+      /* readyState 2 = HAVE_CURRENT_DATA (first frame decoded) */
+      if (heroVideo.readyState >= 2) {
+        markReady();
+      } else {
+        heroVideo.addEventListener('loadeddata', markReady, { once: true });
+        heroVideo.addEventListener('canplay',    markReady, { once: true });
+        heroVideo.addEventListener('error',      markReady, { once: true });
+      }
+    }
+
+    /* Safety net - never block the user for more than 10 s, even if the
+       video can't load (slow network, ad blocker, etc.). */
+    setTimeout(dismiss, 10000);
+  })();
+  </script>
 </body>
 </html>
